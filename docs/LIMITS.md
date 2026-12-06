@@ -25,3 +25,6 @@ One page, kept honest. Numbers come from `docs/EVALUATION.md` (a recorded run) a
 ## Operation
 - The server has no rate limiting. There is no dependency audit and no real-user pilot yet.
 - The report (`docs/REPORT.md`) is an unsigned lead made on the device. Reporting channels were checked on 6 Dec 2026 and may change.
+
+## Registry sources
+Of 17 `other_official` domains, 4 are sourced (`rbi.org.in`, `sbi.co.in`, `hdfcbank.com`, `icicibank.com`; the last two by the bank's own server redirecting to its `.bank.in` domain on 6 Dec 2026) and **13 are still unsourced** (listed in `data/registry/legacy_unsourced.txt`, which may only shrink). They were left because confirming each needs a fetch of the bank's site that the automated run could not complete without waiting on an approval. They were not removed: dropping a real bank domain would make it a "not recognised" link and turn the bank's own label into a lookalike target.

@@ -1,9 +1,6 @@
 # Official domains that predate the source rule (see scripts/validate_registry.py). One `entity_id domain` per line.
 # This file may only shrink: when a domain gets a source, delete its line here.
 sbi onlinesbi.sbi
-sbi sbi.co.in
-hdfc hdfcbank.com
-icici icicibank.com
 axis axisbank.com
 kotak kotak.com
 pnb pnbindia.in

@@ -46,6 +46,16 @@
         "state bank of india",
         "state bank",
         "yono"
+      ],
+      "sources": [
+        {
+          "kind": "own-site",
+          "url": "https://www.sbi.co.in/",
+          "confirmed_on": "2026-12-06",
+          "domains": [
+            "sbi.co.in"
+          ]
+        }
       ]
     },
     {
@@ -66,6 +76,16 @@
       "claims": [
         "hdfc bank",
         "hdfc"
+      ],
+      "sources": [
+        {
+          "kind": "own-site",
+          "url": "https://www.hdfcbank.com/",
+          "confirmed_on": "2026-12-06",
+          "domains": [
+            "hdfcbank.com"
+          ]
+        }
       ]
     },
     {
@@ -85,6 +105,16 @@
       "claims": [
         "icici bank",
         "icici"
+      ],
+      "sources": [
+        {
+          "kind": "own-site",
+          "url": "https://www.icicibank.com/",
+          "confirmed_on": "2026-12-06",
+          "domains": [
+            "icicibank.com"
+          ]
+        }
       ]
     },
     {

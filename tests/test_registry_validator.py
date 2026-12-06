@@ -81,12 +81,12 @@ def test_new_unsourced_domain_is_rejected(reg):
 
 def test_sourced_domain_must_be_removed_from_the_legacy_list(reg):
     data = load(reg)
-    entity(data, "hdfc")["sources"] = [
+    entity(data, "axis")["sources"] = [
         {
             "kind": "own-site",
-            "url": "https://www.hdfcbank.com/",
+            "url": "https://www.axisbank.com/",
             "confirmed_on": "2026-12-01",
-            "domains": ["hdfcbank.com"],
+            "domains": ["axisbank.com"],
         }
     ]
     save(reg, data)
