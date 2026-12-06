@@ -62,7 +62,13 @@ def main() -> None:
     lines += [f"| {v} | {n} | {100 * n / total:.2f}% |" for v, n in verdicts.most_common()]
     lines += ["", "## Flagged links (hosts defanged; reviewed by hand in PUBLIC_BENIGN_REVIEW.md)", ""]
     lines += [f"- `{defang(u)}`: {', '.join(ids)}" for u, ids in flagged] or ["None."]
-    lines += ["", "## Limits", "", "- Ordinary-by-selection, not typical traffic; links are checked alone, with no message text.", "- Says nothing about phishing recall."]
+    lines += [
+        "",
+        "## Limits",
+        "",
+        "- Ordinary-by-selection, not typical traffic; links are checked alone, with no message text.",
+        "- Says nothing about phishing recall.",
+    ]
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(dict(verdicts), "flagged:", len(flagged))
 
