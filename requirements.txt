@@ -1,6 +1,6 @@
 # Runtime (pinned). The core library needs only idna; FastAPI and uvicorn serve the web app.
 # FastAPI 0.115.x pinned Starlette below 0.42, which has CVE-2025-62727 (Range-header DoS on FileResponse/StaticFiles) and, on Windows, CVE-2026-48818.
-fastapi==0.163.0
+fastapi==0.165.1
 starlette>=1.1.0
 pydantic==2.13.5
 uvicorn==0.34.0
