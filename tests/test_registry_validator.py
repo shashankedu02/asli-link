@@ -44,11 +44,18 @@ def entity(data, eid):
 def sourced(reg, **override):
     """Give hdfc's hdfcbank.com a valid source, drop it from the legacy list, and apply overrides to that source."""
     data = load(reg)
-    src = {"kind": "own-site", "url": "https://www.hdfcbank.com/", "confirmed_on": "2026-12-01", "domains": ["hdfcbank.com"]} | override
+    src = {
+        "kind": "own-site",
+        "url": "https://www.hdfcbank.com/",
+        "confirmed_on": "2026-12-01",
+        "domains": ["hdfcbank.com"],
+    } | override
     entity(data, "hdfc")["sources"] = [src]
     save(reg, data)
     legacy = (reg / "legacy_unsourced.txt").read_text(encoding="utf-8").splitlines()
-    (reg / "legacy_unsourced.txt").write_text("\n".join(x for x in legacy if x != "hdfc hdfcbank.com") + "\n", encoding="utf-8")
+    (reg / "legacy_unsourced.txt").write_text(
+        "\n".join(x for x in legacy if x != "hdfc hdfcbank.com") + "\n", encoding="utf-8"
+    )
 
 
 def test_shipped_registry_passes_and_counts_come_from_the_data():
@@ -74,7 +81,14 @@ def test_new_unsourced_domain_is_rejected(reg):
 
 def test_sourced_domain_must_be_removed_from_the_legacy_list(reg):
     data = load(reg)
-    entity(data, "hdfc")["sources"] = [{"kind": "own-site", "url": "https://www.hdfcbank.com/", "confirmed_on": "2026-12-01", "domains": ["hdfcbank.com"]}]
+    entity(data, "hdfc")["sources"] = [
+        {
+            "kind": "own-site",
+            "url": "https://www.hdfcbank.com/",
+            "confirmed_on": "2026-12-01",
+            "domains": ["hdfcbank.com"],
+        }
+    ]
     save(reg, data)
     assert any("remove it from legacy_unsourced.txt" in e for e in errors(reg))
 
@@ -140,7 +154,17 @@ def test_bad_slug_and_close_labels_are_rejected(reg):
     assert any("lower-case slug" in e for e in errors(reg))
 
     data = load(reg)
-    data["entities"].append({"id": "hdfcbanl", "kind": "bank", "name": "Impostor", "bank_in": [], "other_official": ["hdfcbanl.com"], "tokens": ["hdfcbanl"], "claims": ["hdfcbanl"]})
+    data["entities"].append(
+        {
+            "id": "hdfcbanl",
+            "kind": "bank",
+            "name": "Impostor",
+            "bank_in": [],
+            "other_official": ["hdfcbanl.com"],
+            "tokens": ["hdfcbanl"],
+            "claims": ["hdfcbanl"],
+        }
+    )
     save(reg, data)
     found = errors(reg)
     assert any("within edit distance 1" in e for e in found)

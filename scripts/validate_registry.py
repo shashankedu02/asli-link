@@ -33,7 +33,16 @@ from asli.lookalike import edit_distance  # noqa: E402
 from asli.registry import RegistryError, load_registry  # noqa: E402
 
 SOURCE_KINDS = {"own-site", "regulator"}
-REGULATOR_HOSTS = {"rbi.org.in", "www.rbi.org.in", "npci.org.in", "www.npci.org.in", "sebi.gov.in", "www.sebi.gov.in", "idrbt.ac.in", "www.idrbt.ac.in"}
+REGULATOR_HOSTS = {
+    "rbi.org.in",
+    "www.rbi.org.in",
+    "npci.org.in",
+    "www.npci.org.in",
+    "sebi.gov.in",
+    "www.sebi.gov.in",
+    "idrbt.ac.in",
+    "www.idrbt.ac.in",
+}
 # Short real labels legitimately sit one edit apart (rbi / sbi), so only labels of this length or more are compared.
 MIN_LABEL_FOR_DISTANCE_CHECK = 6
 SLUG = re.compile(r"^[a-z][a-z0-9-]{1,30}$")
@@ -71,7 +80,13 @@ def validate(directory: Path, today: date | None = None) -> tuple[list[str], dic
                 else:
                     legacy.add((parts[0], parts[1]))
 
-    counts = {"entities": len(registry.entities), "bank_in_domains": 0, "other_official_domains": 0, "sourced_domains": 0, "legacy_unsourced_domains": 0}
+    counts = {
+        "entities": len(registry.entities),
+        "bank_in_domains": 0,
+        "other_official_domains": 0,
+        "sourced_domains": 0,
+        "legacy_unsourced_domains": 0,
+    }
     seen_pairs: set[tuple[str, str]] = set()
 
     for item in raw["entities"]:
@@ -109,7 +124,9 @@ def validate(directory: Path, today: date | None = None) -> tuple[list[str], dic
                 if domain not in item["other_official"]:
                     errors.append(f"{where}: {domain} is not an other_official domain of {eid}")
                 elif not _host_ok(source.get("url", ""), domain, kind):
-                    errors.append(f"{where}: url {source.get('url')!r} must be https and on {domain} (or a listed regulator host)")
+                    errors.append(
+                        f"{where}: url {source.get('url')!r} must be https and on {domain} (or a listed regulator host)"
+                    )
                 else:
                     covered.setdefault(domain, []).append(kind)
 
