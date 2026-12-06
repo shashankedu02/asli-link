@@ -68,3 +68,26 @@ test("the popup never says a link is safe and made no request outside the extens
   assert.doesNotMatch(claims, /\bsafe\b/i);
   assert.ok(requests.every((u) => u.startsWith("chrome-extension://") || u.startsWith("data:")), requests.join(", "));
 });
+
+test("the page's own policy refuses a request to another site (not just: none was made)", async () => {
+  const before = requests.length;
+  const outcome = await popup.evaluate(() =>
+    fetch("https://example.com/").then(
+      () => "allowed",
+      () => "refused",
+    ),
+  );
+  assert.equal(outcome, "refused");
+  assert.ok(requests.slice(before).every((u) => !u.startsWith("https://example.com")), "no request left the extension");
+});
+
+test("it can be used from the keyboard alone: type, Tab to Check, Enter", async () => {
+  await popup.fill("#text", "");
+  await popup.focus("#text");
+  await popup.keyboard.type("http://sbi.bank.in@evil.example.com/");
+  await popup.keyboard.press("Tab");
+  assert.equal(await popup.evaluate(() => document.activeElement.id), "check");
+  await popup.keyboard.press("Enter");
+  await popup.waitForFunction(() => /Impersonation signals/.test(document.getElementById("result").innerText));
+  assert.equal(await popup.evaluate(() => document.getElementById("text").labels.length), 1, "the text box has a label");
+});
