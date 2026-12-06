@@ -148,7 +148,7 @@ class Checker:
         self._official_labels = self.registry.official_labels
         self._wording = wording.load_rules()
         self._claim_patterns = [
-            (entity, re.compile(r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])", re.IGNORECASE))
+            (entity, re.compile(r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])", re.IGNORECASE | re.ASCII))
             for entity in self.registry.entities
             for alias in entity.claims
         ]

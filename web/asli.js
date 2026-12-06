@@ -620,7 +620,7 @@ export class Checker {
     this.psl = psl;
     this.wordingRules = wordingRules;
     this.claimPatterns = registry.entities.flatMap((entity) =>
-      entity.claims.map((alias) => [entity, new RegExp(`(?<![a-z0-9])${escapeRegExp(alias)}(?![a-z0-9])`, "iu")]),
+      entity.claims.map((alias) => [entity, new RegExp(`(?<![a-z0-9])${escapeRegExp(alias)}(?![a-z0-9])`, "i")]),
     );
   }
 

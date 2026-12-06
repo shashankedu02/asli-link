@@ -13,7 +13,9 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
 // require() honours NODE_PATH, so a globally installed Playwright works as well as a local one.
-const { chromium } = createRequire(import.meta.url)("playwright");
+const playwright = createRequire(import.meta.url)("playwright");
+// BROWSER=chromium (default) | firefox | webkit; CI runs all three against the same page tests.
+const engine = playwright[process.env.BROWSER || "chromium"];
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "site");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".dat": "text/plain", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml" };
@@ -36,7 +38,9 @@ before(async () => {
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   base = `http://127.0.0.1:${server.address().port}/`;
-  browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+  browser = await engine.launch(
+    (process.env.BROWSER || "chromium") === "chromium" ? { executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] } : {},
+  );
 });
 
 after(async () => {

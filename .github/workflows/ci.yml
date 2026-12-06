@@ -68,3 +68,27 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
           node --test tests/browser/*.test.mjs
+
+  web-cross-browser:
+    name: Site tests in ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/build_site.py
+      - name: Page tests (the extension is Chromium-only and is tested in the web job)
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps ${{ matrix.browser }}
+          node --test tests/browser/ui.test.mjs
