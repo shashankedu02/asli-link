@@ -63,11 +63,13 @@ PIN or password by link, and official sites can be compromised. The interface us
 Phishing-style words (`kyc`, `verify`, `refund`, …) are reported as extra evidence, never as a verdict on their own.
 Full rules and design decisions: [docs/RULES.md](docs/RULES.md).
 
+Beside the verdict, a separate box lists **wording signals** in the message text (account-block threats, KYC or PAN demands, prize or refund lures, deadline pressure, requests for an OTP), in English and Hindi written in English letters. They are evidence only: switching them off leaves every verdict identical (tested), and genuine-style bank messages such as "never share your OTP" are tested to stay quiet. They miss other languages and new wording; the test messages were written for the tests, not collected from real people. See [docs/WORDING.md](docs/WORDING.md).
+
 ## Private by design
 
 The web page checks messages **in your browser** (`web/asli.js`). Nothing you paste is uploaded, no link is opened, and the
 page works with the network switched off once it has loaded. Headless-browser tests record every request and fail if a
-check makes one. The JavaScript checker is held to the Python one by a shared file of 568 test cases that both must
+check makes one. The JavaScript checker is held to the Python one by a shared file of 579 test cases that both must
 reproduce. It is also an installable offline app that can receive a shared message (tested in headless Chrome; not yet verified on a real phone). Measured sizes and what is not measured: [docs/ON_DEVICE.md](docs/ON_DEVICE.md).
 
 ## Run it
@@ -110,7 +112,7 @@ The suite covers:
 - registry fail-closed loading (a malformed registry stops the app instead of answering);
 - the API contract, security headers, and that pasted text is never logged;
 - the evaluation harness: its cases and recorded results must match a fresh run;
-- the in-browser checker: 568 shared vectors, a no-network-while-checking test, and an offline test.
+- the in-browser checker: 579 shared vectors, a no-network-while-checking test, and an offline test.
 
 CI runs lint, the suite on Python 3.11 and 3.13, a live start-up check of the server, the JavaScript conformance tests and the browser tests.
 

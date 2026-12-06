@@ -173,3 +173,23 @@ test("a shared message is not kept in the offline cache", async () => {
   assert.ok(!keys.some((k) => k.includes("UNIQUE-MARKER")), "cache holds a shared message");
   await context.close();
 });
+
+test("wording box appears beside the verdict, says it is not a verdict, and sends no request", async () => {
+  const context = await browser.newContext();
+  const { page } = await openPage(context);
+  const sent = [];
+  page.on("request", (r) => sent.push(r.url()));
+  await page.fill("#text", "Your KYC is pending, update immediately: https://sbi.bank.in/kyc");
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await page.waitForSelector("#result .wording");
+  assert.equal(await page.textContent("#result .summary-label"), "Official domain");
+  const box = await page.textContent("#result .wording");
+  assert.match(box, /did not change the result/);
+  assert.match(box, /KYC/i);
+  assert.deepEqual(sent, []);
+  await page.fill("#text", "Never share your OTP with anyone. https://sbi.bank.in");
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await page.waitForSelector("#result .summary");
+  assert.equal(await page.locator("#result .wording").count(), 0);
+  await context.close();
+});

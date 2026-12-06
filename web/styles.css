@@ -114,6 +114,14 @@ textarea:focus-visible { border-color: var(--navy); }
 .notes li { position: relative; padding-left: 18px; margin: 6px 0; color: var(--ink-soft); font-size: 15px; }
 .notes li::before { content: ""; position: absolute; left: 4px; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: #b5ae9f; }
 
+.wording { border-left: 6px solid var(--unknown); }
+.wording-title { font-family: var(--serif); font-size: 1.1rem; margin: 0 0 4px; }
+.wording-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.wording-item { display: grid; gap: 2px; padding: 10px 12px; border-radius: 8px; background: var(--unknown-bg); margin: 8px 0; font-size: 15px; }
+.wording-item strong { color: var(--unknown); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+.wording-quote { font-style: italic; }
+.wording-why { color: var(--ink-soft); }
+
 .notice { border-left: 6px solid var(--muted); }
 .notice-title { font-weight: 600; margin: 0 0 4px; }
 
