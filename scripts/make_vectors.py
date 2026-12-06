@@ -28,6 +28,7 @@ from asli import lookalike  # noqa: E402
 from asli.checker import Checker  # noqa: E402
 from asli.psl import load as load_psl  # noqa: E402
 from asli.urls import LinkError  # noqa: E402
+from scripts.fuzz_inputs import random_text  # noqa: E402
 
 OUT = ROOT / "tests" / "vectors.json"
 
@@ -183,6 +184,9 @@ def build_inputs() -> list[str]:
     ]
     for _ in range(300):
         inputs.append(rng.choice(templates).format(d=mutate(rng, rng.choice(domains))))
+    # Hostile random input (fixed seed): Python and JavaScript must agree on these too, including on refusing them.
+    fuzz_rng = random.Random(20261207)
+    inputs += [random_text(fuzz_rng) for _ in range(250)]
     seen: set[str] = set()
     unique = []
     for text in inputs:
