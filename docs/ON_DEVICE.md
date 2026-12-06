@@ -70,5 +70,5 @@ work on Chrome for Android and not on iOS Safari. Until someone tries it on a de
 ## Limits
 
 - Browsers older than ES2022 (no `#private` methods or `matchAll` with Unicode properties) cannot run it; the page says so instead of falling back to a server.
-- The JavaScript and Python versions agree on the 579 vectors. That is evidence, not proof, that they agree on every input.
+- The JavaScript and Python versions agree on the 826 shared. That is evidence, not proof, that they agree on every input.
 - Host-name processing for non-ASCII labels uses each browser's own implementation, so a very new or very old browser could differ on rare characters.
