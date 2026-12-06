@@ -82,3 +82,34 @@ def test_pasted_text_is_not_logged(caplog):
 
 def test_unknown_path_is_404():
     assert client.get("/api/nope").status_code == 404
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/static/../server/app.py",
+        "/static/%2e%2e/server/app.py",
+        "/static/..%2fserver%2fapp.py",
+        "/static/%2e%2e%2f%2e%2e%2f.git/config",
+        "/static/....//server/app.py",
+        "/static/data/../../server/app.py",
+        "/static/data/%2e%2e/%2e%2e/requirements.txt",
+        "/static//etc/passwd",
+        "/static/\x00.js",
+    ],
+)
+def test_static_files_cannot_escape_their_folder(path):
+    """Path traversal: nothing outside the web folder (server code, .git, requirements) may ever be served."""
+    response = client.get(path)
+    assert response.status_code in (400, 404, 422)
+    assert b"FastAPI" not in response.content and b"fastapi" not in response.content and b"[core]" not in response.content
+
+
+def test_range_header_flood_is_cheap():
+    """CVE-2025-62727 class: a long Range header must not make a static file slow (fixed in the Starlette we require)."""
+    import time
+
+    started = time.perf_counter()
+    response = client.get("/static/app.js", headers={"Range": "bytes=" + ",".join(["0-"] * 1500)})
+    assert time.perf_counter() - started < 2.0
+    assert response.status_code in (200, 206, 416)
