@@ -191,4 +191,25 @@ for (const chip of document.querySelectorAll("[data-sample]")) {
   });
 }
 
-startEngine();
+/** A message shared to the installed app arrives as ?title=&text=&url=. Read it, then remove it from the address bar. */
+export function sharedText(search) {
+  const params = new URLSearchParams(search);
+  return ["title", "text", "url"]
+    .map((k) => (params.get(k) || "").trim())
+    .filter(Boolean)
+    .join("\n")
+    .slice(0, 5000);
+}
+
+async function start() {
+  await startEngine();
+  const shared = sharedText(location.search);
+  if (location.search) history.replaceState(null, "", location.pathname + location.hash);
+  if (shared) {
+    textarea.value = shared;
+    check(shared);
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+start();

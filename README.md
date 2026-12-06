@@ -68,7 +68,7 @@ Full rules and design decisions: [docs/RULES.md](docs/RULES.md).
 The web page checks messages **in your browser** (`web/asli.js`). Nothing you paste is uploaded, no link is opened, and the
 page works with the network switched off once it has loaded. Headless-browser tests record every request and fail if a
 check makes one. The JavaScript checker is held to the Python one by a shared file of 568 test cases that both must
-reproduce. Measured sizes and what is not measured: [docs/ON_DEVICE.md](docs/ON_DEVICE.md).
+reproduce. It is also an installable offline app that can receive a shared message (tested in headless Chrome; not yet verified on a real phone). Measured sizes and what is not measured: [docs/ON_DEVICE.md](docs/ON_DEVICE.md).
 
 ## Run it
 

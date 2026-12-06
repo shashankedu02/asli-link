@@ -50,6 +50,23 @@ machine, no throttling. Treat the times as a rough guide, not a phone benchmark.
 
 Not measured: a real phone, a slow network, a hosted server.
 
+## Installing it and sharing a message to it
+
+The page is an installable web app: `manifest.webmanifest` (standalone display, 192, 512 and maskable icons) and a
+service worker (`sw.js`) that caches the page, the script files and the registry and Public Suffix List data on first
+visit. After one visit it opens and checks with the network off. Requests go to the network first so updates arrive
+when you are online, and fall back to the cache.
+
+The manifest also declares a **share target**: on a browser that supports it, "Share" in a messaging app lists Asli Link,
+and the shared text is checked on arrival. The shared text comes in on the address (`?text=`), so the page removes it from
+the address bar immediately and the service worker never stores it (both are tested).
+
+What is tested: the manifest and icons, a shared message being checked and removed from the address bar, opening and
+checking offline after one visit, and the cache holding no shared text, all in headless Chrome.
+**What is not tested:** installing on a real Android phone and sharing from a real SMS or WhatsApp app. Share targets
+work on Chrome for Android and not on iOS Safari. Until someone tries it on a device, treat the share feature as
+"implemented and tested in a browser engine, not verified on a phone".
+
 ## Limits
 
 - Browsers older than ES2022 (no `#private` methods or `matchAll` with Unicode properties) cannot run it; the page says so instead of falling back to a server.

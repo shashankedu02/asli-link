@@ -115,3 +115,61 @@ test("bad input is explained, not crashed", async () => {
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test("a message shared to the app is checked and removed from the address bar", async () => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(`${base}?title=Alert&text=${encodeURIComponent("SBI KYC update: https://sbi-yono-kyc.top/login")}`);
+  await page.waitForFunction(() => document.querySelector("#result .summary-label")?.textContent === "Impersonation signals");
+  assert.equal(page.url(), base, "shared text must not stay in the address bar");
+  assert.match(await page.inputValue("#text"), /sbi-yono-kyc\.top/);
+  await context.close();
+});
+
+test("manifest is installable and declares a share target", async () => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(base);
+  const manifest = await (await page.request.get(`${base}manifest.webmanifest`)).json();
+  assert.equal(manifest.display, "standalone");
+  assert.deepEqual(manifest.share_target.params, { title: "title", text: "text", url: "url" });
+  assert.equal(manifest.share_target.method, "GET");
+  for (const icon of manifest.icons) assert.equal((await page.request.get(`${base}${icon.src}`)).status(), 200, icon.src);
+  assert.ok(manifest.icons.some((i) => i.sizes === "192x192") && manifest.icons.some((i) => i.sizes === "512x512"));
+  await context.close();
+});
+
+test("after one visit the app opens and checks with the network off", async () => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(base);
+  await page.waitForSelector("html[data-engine=ready]");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await context.setOffline(true);
+  await page.reload();
+  await page.waitForSelector("html[data-engine=ready]");
+  await page.fill("#text", "https://kotak.bank.in");
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await page.waitForFunction(() => document.querySelector("#result .summary-label")?.textContent === "Official domain");
+  await context.close();
+});
+
+test("a shared message is not kept in the offline cache", async () => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(`${base}?text=${encodeURIComponent("UNIQUE-MARKER-77 https://sbi.bank.in")}`);
+  await page.waitForSelector("html[data-engine=ready]");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.waitForTimeout(500);
+  const keys = await page.evaluate(async () => {
+    const out = [];
+    for (const name of await caches.keys()) for (const r of await (await caches.open(name)).keys()) out.push(r.url);
+    return out;
+  });
+  assert.ok(keys.length > 5);
+  assert.ok(!keys.some((k) => k.includes("UNIQUE-MARKER")), "cache holds a shared message");
+  await context.close();
+});

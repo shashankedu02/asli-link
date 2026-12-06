@@ -110,6 +110,16 @@ async def not_found(request: Request, exc) -> JSONResponse:
     return JSONResponse({"detail": "Not found"}, status_code=404)
 
 
+@app.get("/sw.js", include_in_schema=False)
+def service_worker() -> FileResponse:
+    return FileResponse(WEB_DIR / "sw.js", media_type="text/javascript")
+
+
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def manifest() -> FileResponse:
+    return FileResponse(WEB_DIR / "manifest.webmanifest", media_type="application/manifest+json")
+
+
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
     return FileResponse(WEB_DIR / "index.html")

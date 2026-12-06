@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 DATA = ROOT / "data"
+ROOT_FILES = ("sw.js", "manifest.webmanifest")
 
 
 def build(out: Path) -> dict:
@@ -26,8 +27,10 @@ def build(out: Path) -> dict:
         shutil.rmtree(out)
     (out / "static").mkdir(parents=True)
     shutil.copy2(WEB / "index.html", out / "index.html")
+    for root_file in ROOT_FILES:  # these must sit at the site root so their scope covers the whole site
+        shutil.copy2(WEB / root_file, out / root_file)
     for item in WEB.iterdir():
-        if item.name == "index.html" or item.is_dir():
+        if item.name == "index.html" or item.name in ROOT_FILES or item.is_dir():
             continue
         shutil.copy2(item, out / "static" / item.name)
     for sub in WEB.iterdir():
