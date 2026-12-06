@@ -95,7 +95,7 @@ def test_unknown_path_is_404():
         "/static/data/../../server/app.py",
         "/static/data/%2e%2e/%2e%2e/requirements.txt",
         "/static//etc/passwd",
-        "/static/\x00.js",
+        "/static/%00.js",
     ],
 )
 def test_static_files_cannot_escape_their_folder(path):
