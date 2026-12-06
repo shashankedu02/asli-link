@@ -141,7 +141,11 @@ def build() -> list[dict]:
         ("https://sbi.bank.in.account-review.top/signin", "impostor", "deceptive_suffix"),
         # Honest cost of the claim-mismatch rule: a bank named beside a bland, unbranded address is no longer flagged.
         ("Your HDFC card is blocked, verify: https://random-shop.in/x", "impostor", "claim_mismatch_bland_domain"),
-        ("SBI alert: your account is suspended. Open https://secure.example.in/a", "impostor", "claim_mismatch_bland_domain"),
+        (
+            "SBI alert: your account is suspended. Open https://secure.example.in/a",
+            "impostor",
+            "claim_mismatch_bland_domain",
+        ),
         ("http://xn--sb-pia.bank.in.example/", "impostor", "punycode_lookalike"),
         (
             "Your electricity will be cut tonight. Pay now http://secure-login-portal.xyz/auth",

@@ -158,7 +158,10 @@ def test_userinfo_before_official_host_is_still_the_official_host(checker):
         ("https://iclcibank.com", "lookalike_label"),  # 'l' for 'i', and no brand token present
         ("https://аxisbank.com/login", "mixed_script"),
         ("https://sbi.bank.in@evil-site.com/", "userinfo_trick"),
-        ("SBI alert: verify at http://192.168.1.10/kyc", "claim_mismatch"),  # lure words in the address corroborate the mismatch
+        (
+            "SBI alert: verify at http://192.168.1.10/kyc",
+            "claim_mismatch",
+        ),  # lure words in the address corroborate the mismatch
         ("Your HDFC card is blocked, verify: https://card-verify-now.in/x", "claim_mismatch"),
     ],
 )
