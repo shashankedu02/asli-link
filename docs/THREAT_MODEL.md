@@ -40,6 +40,20 @@ tried. It is a record of tests that were run, not a security certification.
 Timings are from one machine and prove only that nothing is pathologically slow there. The fuzz inputs come from a fixed seed, so any failure
 can be reproduced; they cover the fragments listed in `scripts/fuzz_inputs.py` and nothing else.
 
+## Ways to get past it (the attacker's view)
+
+| Evasion | Caught? | Where this is measured or stated |
+|---|---|---|
+| A brand the registry does not hold (USPS, Interac, a local cooperative bank) | **No**, by design: "not recognised" | [real-world run 2](PUBLIC_PHISHING_RUN2_REVIEW.md), [LIMITS](LIMITS.md) |
+| A bland domain with the brand only in the message text | Partly: needs a corroborating signal or lure words, otherwise "not recognised" with the mismatch stated | [EVALUATION](EVALUATION.md) (known bland-domain miss) |
+| An official domain written whole into the path of another site | Yes (signal `official_domain_in_path`) | `tests/test_core.py`, [run 1 review](PUBLIC_PHISHING_REVIEW.md); tuned on the first list |
+| The bank's name as a path folder on a compromised site (`.../unionbank/online/login`) | **No**, a decision, not an oversight | [run 2 review](PUBLIC_PHISHING_RUN2_REVIEW.md) |
+| A link shortener hiding the destination | Reported "cannot check", never judged | [ordinary-links review](PUBLIC_BENIGN_REVIEW.md) |
+| An image of a link or text, or a QR code | **No**: the checker reads text only | [LIMITS](LIMITS.md) |
+| Look-alike characters (Cyrillic, dotless i, full-width dots) | Yes | `tests/test_hardening.py`, [property test](../tests/test_property.py) |
+| A real lookalike inside the ordinary-links list | One flag in 2,496 (a civil-society site), counted as a false alarm | [PUBLIC_BENIGN_REVIEW](PUBLIC_BENIGN_REVIEW.md) |
+| Content on a genuine official domain (open redirect, compromised page) | **No**: only the host name is judged | listed above under "Not protected" |
+
 ## Reproduce
 
 ```
