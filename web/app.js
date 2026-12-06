@@ -99,6 +99,23 @@ function renderLink(link) {
   return node;
 }
 
+/** Wording evidence sits beside the verdict and says so. It never changes the verdict above it. */
+function renderWording(items) {
+  const card = el("div", "card wording");
+  card.append(
+    el("h3", "wording-title", "Wording in the message"),
+    el("p", "hint", "Phrases often used in scam messages. This is a note on the wording, not a verdict, and it did not change the result above."),
+  );
+  const list = el("ul", "wording-list");
+  for (const item of items) {
+    const li = el("li", `wording-item wording-${item.id}`);
+    li.append(el("strong", null, item.label), el("span", "wording-quote", item.matched.map((m) => `\u201c${m}\u201d`).join("  ")), el("span", "wording-why", item.explanation));
+    list.append(li);
+  }
+  card.append(list);
+  return card;
+}
+
 function renderResult(data) {
   result.replaceChildren();
   if (!data.links.length) {
@@ -118,6 +135,7 @@ function renderResult(data) {
     summary.append(list);
   }
   result.append(summary);
+  if (data.wording && data.wording.length) result.append(renderWording(data.wording));
   for (const link of data.links) {
     const card = renderLink(link);
     // With one link the summary already carries the verdict; the card keeps only the evidence.
@@ -140,12 +158,13 @@ async function startEngine() {
   const status = document.getElementById("engine-status");
   submit.disabled = true;
   try {
-    const [registryJson, observedJson, pslText] = await Promise.all([
+    const [registryJson, observedJson, pslText, wordingJson] = await Promise.all([
       loadData("registry/entities.json"),
       loadData("registry/observed_bank_in.json"),
       loadData("psl/public_suffix_list.dat"),
+      loadData("wording/signals.json"),
     ]);
-    checker = createChecker({ registryJson, observedJson, pslText });
+    checker = createChecker({ registryJson, observedJson, pslText, wordingJson });
     document.getElementById("registry-version").textContent = checker.registry.version;
     status.textContent = "Checks run on this device.";
     document.documentElement.dataset.engine = "ready";

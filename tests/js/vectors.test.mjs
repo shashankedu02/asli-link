@@ -16,6 +16,7 @@ const checker = createChecker({
   registryJson: JSON.parse(read("data/registry/entities.json")),
   observedJson: JSON.parse(read("data/registry/observed_bank_in.json")),
   pslText: read("data/psl/public_suffix_list.dat"),
+  wordingJson: JSON.parse(read("data/wording/signals.json")),
 });
 const psl = PublicSuffixList.fromText(read("data/psl/public_suffix_list.dat"));
 

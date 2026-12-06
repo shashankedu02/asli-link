@@ -15,6 +15,7 @@ export const MAX_LINKS = 20;
 
 export class LinkError extends Error {}
 export class RegistryError extends Error {}
+export class WordingRulesError extends Error {}
 
 export const Verdict = Object.freeze({
   CANNOT_CHECK: "cannot_check",
@@ -533,10 +534,52 @@ export function findLinks(text) {
 
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+// ---------------------------------------------------------------------------- wording signals
+// Evidence about the text around a link, never a verdict. Mirrors asli/wording.py; the rules are the shared file
+// data/wording/signals.json. A negation word just before a match switches that match off ("never share your OTP").
+
+const MAX_SNIPPET_CHARS = 80;
+const MAX_SNIPPETS_PER_SIGNAL = 3;
+
+export function loadWordingRules(data) {
+  try {
+    const seen = new Set();
+    const signals = data.signals.map((item) => {
+      if (seen.has(item.id)) throw new WordingRulesError(`duplicate wording signal ${item.id}`);
+      seen.add(item.id);
+      if (!item.patterns.length) throw new WordingRulesError(`wording signal ${item.id} has no patterns`);
+      return { id: item.id, label: item.label, explanation: item.explanation, patterns: item.patterns.map((p) => new RegExp(p, "gi")) };
+    });
+    return { version: String(data.version), negation: new RegExp(data.negation, "i"), negationWindow: Number(data.negation_window), signals };
+  } catch (error) {
+    if (error instanceof WordingRulesError) throw error;
+    throw new WordingRulesError(`cannot load wording rules: ${error.message}`);
+  }
+}
+
+export function analyzeWording(prose, rules) {
+  const found = [];
+  for (const { id, label, explanation, patterns } of rules.signals) {
+    const snippets = [];
+    for (const pattern of patterns) {
+      pattern.lastIndex = 0;
+      for (const m of prose.matchAll(pattern)) {
+        const before = prose.slice(Math.max(0, m.index - rules.negationWindow), m.index);
+        if (rules.negation.test(before)) continue;
+        const snippet = m[0].split(/\s+/).filter(Boolean).join(" ").slice(0, MAX_SNIPPET_CHARS);
+        if (!snippets.some((x) => x.toLowerCase() === snippet.toLowerCase())) snippets.push(snippet);
+      }
+    }
+    if (snippets.length) found.push({ id, label, explanation, matched: snippets.slice(0, MAX_SNIPPETS_PER_SIGNAL) });
+  }
+  return found;
+}
+
 export class Checker {
-  constructor(registry, psl) {
+  constructor(registry, psl, wordingRules) {
     this.registry = registry;
     this.psl = psl;
+    this.wordingRules = wordingRules;
     this.claimPatterns = registry.entities.flatMap((entity) =>
       entity.claims.map((alias) => [entity, new RegExp(`(?<![a-z0-9])${escapeRegExp(alias)}(?![a-z0-9])`, "iu")]),
     );
@@ -549,6 +592,7 @@ export class Checker {
       prose = `${prose.slice(0, start)} ${prose.slice(end)}`;
     }
     const claims = this.claimedEntities(prose);
+    const wording = analyzeWording(prose, this.wordingRules);
     const results = found.map(([link]) => this.#check(link, claims));
     if (!results.length) {
       return {
@@ -557,6 +601,7 @@ export class Checker {
         claims: claims.map((e) => e.name),
         links: [],
         registry_version: this.registry.version,
+        wording,
       };
     }
     let worst = results[0];
@@ -567,6 +612,7 @@ export class Checker {
       claims: claims.map((e) => e.name),
       links: results,
       registry_version: this.registry.version,
+      wording,
     };
   }
 
@@ -857,6 +903,7 @@ export class Checker {
 }
 
 /** Build a checker from already-parsed JSON and the PSL text. */
-export function createChecker({ registryJson, observedJson = null, pslText }) {
-  return new Checker(loadRegistry(registryJson, observedJson), PublicSuffixList.fromText(pslText));
+export function createChecker({ registryJson, observedJson = null, pslText, wordingJson }) {
+  if (!wordingJson) throw new WordingRulesError("wording rules were not provided");
+  return new Checker(loadRegistry(registryJson, observedJson), PublicSuffixList.fromText(pslText), loadWordingRules(wordingJson));
 }

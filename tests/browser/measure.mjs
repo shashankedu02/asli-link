@@ -58,6 +58,7 @@ const perCheck = await page.evaluate(async () => {
     registryJson: JSON.parse(await get("static/data/registry/entities.json")),
     observedJson: JSON.parse(await get("static/data/registry/observed_bank_in.json")),
     pslText: await get("static/data/psl/public_suffix_list.dat"),
+    wordingJson: JSON.parse(await get("static/data/wording/signals.json")),
   });
   const msg = "Dear SBI customer, update KYC: https://sbi-yono-kyc.top/login and https://hdfcbnak.com/verify";
   for (let i = 0; i < 20; i++) c.checkMessage(msg);

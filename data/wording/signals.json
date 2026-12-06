@@ -1,0 +1,57 @@
+{
+  "version": "2026-12-06",
+  "note": "Wording rules shared by the Python and JavaScript checkers. Patterns use only syntax both engines read the same way (ASCII, \\b, (?:), ?, *, +, {n,m}), and run case-insensitively. A match is EVIDENCE about the text around a link. It never changes a link verdict. Read docs/WORDING.md before adding a rule.",
+  "negation_window": 30,
+  "negation": "\\b(?:do not|don't|dont|never|not to|will not|won't|mat|nahi|nahin|na kare|na karein)\\b",
+  "signals": [
+    {
+      "id": "account_block_threat",
+      "label": "Threat to block or close the account",
+      "explanation": "Messages that scare you with a blocked, frozen or closed account push you to click before thinking. Banks do send real account notices, so this is wording to be careful about, not proof.",
+      "patterns": [
+        "\\b(?:account|a/c|acct|card|upi|wallet)\\b[^.!?\\n]{0,40}\\b(?:will be|is being|has been|got|gets|shall be|to be)\\b[^.!?\\n]{0,15}\\b(?:block(?:ed)?|suspend(?:ed)?|froze(?:n)?|deactivat(?:ed|e)|clos(?:ed|e)|terminat(?:ed|e)|restrict(?:ed)?|disabl(?:ed|e))\\b",
+        "\\b(?:account|khata|khaata|card)\\b[^.!?\\n]{0,25}\\b(?:band|block|suspend)\\b[^.!?\\n]{0,15}\\b(?:ho jayega|ho jaega|ho jayegi|ho jaegi|kar diya jayega|kar diya jaega|ho sakta hai)\\b"
+      ]
+    },
+    {
+      "id": "kyc_or_pan_update",
+      "label": "KYC, PAN or Aadhaar update demand",
+      "explanation": "A KYC or PAN update request is the most common bait in Indian bank-impersonation messages. Real banks also ask for KYC, usually through the app or a branch, so check the sender through the bank's own app.",
+      "patterns": [
+        "\\bkyc\\b[^.!?\\n]{0,25}\\b(?:update|updat(?:e|ion)|expir(?:ed|es|ing|y)|pending|verif(?:y|ication)|incomplete|mandatory|karwa|karen|karein|kare|kar lijiye|kar lein)\\b",
+        "\\b(?:update|verify|complete|link|re-?kyc)\\b[^.!?\\n]{0,20}\\b(?:kyc|pan(?: card)?|aadhaar|aadhar|adhar)\\b",
+        "\\bpan(?: card)?\\b[^.!?\\n]{0,25}\\b(?:update|updat(?:e|ion)|expir(?:ed|es|ing|y)|block(?:ed)?|invalid|not linked|link|karwa|karen|karein|kare)\\b"
+      ]
+    },
+    {
+      "id": "prize_or_refund_lure",
+      "label": "Prize, cashback or refund lure",
+      "explanation": "Unexpected money (a prize, a refund, a reward that expires) is used to make you act quickly. Check any refund directly with the company, not through the link.",
+      "patterns": [
+        "\\b(?:you(?:'ve| have)? won|you are (?:a )?winner|lucky draw|congratulations?[^.!?\\n]{0,30}(?:won|winner|selected|prize|reward|gift))\\b",
+        "\\b(?:cashback|cash back|reward points?|refund|gift voucher|prize)\\b[^.!?\\n]{0,40}\\b(?:claim|pending|expire[sd]?|expiring|waiting)\\b",
+        "\\b(?:inaam|inam|jeet(?:a|e|i)?|cashback mila|refund mila)\\b"
+      ]
+    },
+    {
+      "id": "pay_or_act_now",
+      "label": "Pressure to act immediately",
+      "explanation": "A deadline in hours or minutes is meant to stop you from checking. Genuine notices rarely demand action within the hour.",
+      "patterns": [
+        "\\b(?:immediately|urgent(?:ly)?|right now|asap|without delay|last chance|today only|final (?:notice|warning|reminder))\\b",
+        "\\b(?:within|in|before)\\s+(?:the next\\s+)?\\d{1,2}\\s*(?:hours?|hrs?|minutes?|mins?)\\b",
+        "\\b(?:expires?|expiring|valid)\\s+(?:today|tonight|in\\s+\\d{1,2}\\s*(?:hours?|hrs?|minutes?|mins?))\\b",
+        "\\b(?:turant|fauran|abhi|jaldi)\\s+(?:click|update|verify|pay|payment|karen|karein|kare|kijiye|karo|login|link)\\b"
+      ]
+    },
+    {
+      "id": "asks_for_secret",
+      "label": "Asks you to share or enter an OTP, PIN, CVV or password",
+      "explanation": "No bank or government office needs your OTP, PIN, CVV or password in reply to a message. Messages that tell you NOT to share them are the opposite and do not trigger this.",
+      "patterns": [
+        "\\b(?:share|send|provide|give|enter|submit|confirm|verify|reply with|tell)\\b[^.!?\\n]{0,25}\\b(?:otp|one[- ]time password|pin|cvv|cvc|password|passcode|card number|atm pin|mpin|upi pin)\\b",
+        "\\b(?:otp|pin|cvv|password|mpin)\\b[^.!?\\n]{0,20}\\b(?:bata(?:iye|ye|o|en|yein)?|bhejiye|bhejo|bhejen|dijiye|do|daalo|dalein|share karen|share karein)\\b"
+      ]
+    }
+  ]
+}

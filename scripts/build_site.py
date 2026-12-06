@@ -38,6 +38,7 @@ def build(out: Path) -> dict:
             shutil.copytree(sub, out / "static" / sub.name)
     shutil.copytree(DATA / "registry", out / "static" / "data" / "registry")
     shutil.copytree(DATA / "psl", out / "static" / "data" / "psl")
+    shutil.copytree(DATA / "wording", out / "static" / "data" / "wording")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     files = sorted(p for p in out.rglob("*") if p.is_file())
     manifest = {str(p.relative_to(out)): p.stat().st_size for p in files}

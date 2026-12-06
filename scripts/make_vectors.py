@@ -114,6 +114,18 @@ EDGE_CASES = [
     "State Bank of India alert https://sbi.co.in https://sbi.bank.in https://sbl.bank.in",
     "Kotak https://kotak.bank.in https://kotak.com https://k0tak.com",
     "हिन्दी SBI https://sbi-kyc.top अपडेट",
+    # wording signals (evidence beside the verdict; see docs/WORDING.md)
+    "Dear customer your SBI account will be blocked today. Update KYC immediately: https://sbi-kyc.top",
+    "Your KYC is pending, update immediately: https://sbi.bank.in/kyc",
+    "Never share your OTP, PIN or password with anyone. https://sbi.bank.in",
+    "Do not share your OTP with anyone. Rs 500 debited from A/c XX1234. https://hdfc.bank.in",
+    "Congratulations! You have won a cashback of Rs 5000. Claim now: https://rewards-hdfc.top/claim",
+    "Aapka account band ho jayega, abhi click karein https://sbi-yono.top",
+    "Please share your OTP within 10 minutes https://bit.ly/x1",
+    "Your account will be blocked, update PAN card",
+    "Your refund of Rs 200 has been credited to your account ending 4321. https://incometax.gov.in",
+    "URGENT!!! KYC EXPIRES TODAY - SHARE OTP https://sbi-kyc.top",
+    "Never\tshare\nyour   OTP https://x.example",
 ]
 
 SUFFIXES = [".com", ".in", ".top", ".xyz", ".co.in", ".net", ".online", ".bank.in", ".gov.in"]

@@ -18,7 +18,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from enum import StrEnum
 
-from . import lookalike
+from . import lookalike, wording
 from .psl import DomainParts, PublicSuffixList
 from .psl import load as load_psl
 from .registry import Entity, Registry, default_registry
@@ -81,6 +81,8 @@ class MessageResult:
     claims: list[str]  # entity names the message text mentions
     links: list[LinkResult]
     registry_version: str
+    # Evidence about the wording around the links. Reported beside the verdict, never used to decide it.
+    wording: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
@@ -89,6 +91,7 @@ class MessageResult:
             "claims": self.claims,
             "links": [r.to_dict() for r in self.links],
             "registry_version": self.registry_version,
+            "wording": self.wording,
         }
 
 
@@ -97,6 +100,7 @@ class Checker:
         self.registry = registry or default_registry()
         self.psl = psl or load_psl()
         self._official_labels = self.registry.official_labels
+        self._wording = wording.load_rules()
         self._claim_patterns = [
             (entity, re.compile(r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])", re.IGNORECASE))
             for entity in self.registry.entities
@@ -114,17 +118,25 @@ class Checker:
         for _, (start, end) in sorted((item for item in found), key=lambda item: -item[1][0]):
             prose = prose[:start] + " " + prose[end:]
         claims = self.claimed_entities(prose)
+        signals_in_words = wording.analyze(prose, self._wording)
         links = [link for link, _ in found]
         results = [self._check(link, claims) for link in links]
         if not results:
             return MessageResult(
-                None, "No link found in the text.", [e.name for e in claims], [], self.registry.version
+                None,
+                "No link found in the text.",
+                [e.name for e in claims],
+                [],
+                self.registry.version,
+                signals_in_words,
             )
         worst = min(results, key=lambda r: _SEVERITY[r.verdict])
         headline = (
             worst.headline if len(results) == 1 else f"{len(results)} links checked. Most serious: {worst.headline}"
         )
-        return MessageResult(worst.verdict, headline, [e.name for e in claims], results, self.registry.version)
+        return MessageResult(
+            worst.verdict, headline, [e.name for e in claims], results, self.registry.version, signals_in_words
+        )
 
     def check_link(self, raw: str, claims: list[Entity] | None = None) -> LinkResult:
         return self._check(parse_link(raw), claims or [])
