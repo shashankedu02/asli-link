@@ -17,9 +17,9 @@ code.
 
 ## Keeping two implementations honest
 
-`tests/vectors.json` holds 579 inputs and the output the **Python** checker gives for each. They come from the 189
+`tests/vectors.json` holds 826 inputs and the output the **Python** checker gives for each. They come from the 189
 evaluation cases, hand-written edge cases (IDN, punycode, ports, IP literals, userinfo tricks, soft hyphens,
-zero-width spaces) and 300 seeded mutations of registry domains. Both implementations must reproduce all of it:
+zero-width spaces), 300 seeded mutations of registry domains and 250 seeded hostile random inputs. Both implementations must reproduce all of it:
 
 ```
 python scripts/make_vectors.py --check   # file is current for the Python checker (also run by pytest)
