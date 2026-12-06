@@ -67,6 +67,10 @@ Full rules and design decisions: [docs/RULES.md](docs/RULES.md). What was attack
 
 Beside the verdict, a separate box lists **wording signals** in the message text (account-block threats, KYC or PAN demands, prize or refund lures, deadline pressure, requests for an OTP), in English and Hindi written in English letters. They are evidence only: switching them off leaves every verdict identical (tested), and genuine-style bank messages such as "never share your OTP" are tested to stay quiet. They miss other languages and new wording; the test messages were written for the tests, not collected from real people. See [docs/WORDING.md](docs/WORDING.md).
 
+## Evidence report
+
+For a link with impersonation signals the page can produce a JSON and printable report (a lead, not proof) built only from the check result. It leaves out your message and the link's path and query. Details and limits: [docs/REPORT.md](docs/REPORT.md).
+
 ## Private by design
 
 The web page checks messages **in your browser** (`web/asli.js`). Nothing you paste is uploaded, no link is opened, and the
@@ -114,6 +118,7 @@ The suite covers:
 - registry fail-closed loading (a malformed registry stops the app instead of answering);
 - the API contract, security headers, and that pasted text is never logged;
 - the evaluation harness: its cases and recorded results must match a fresh run;
+- the evidence report: 8 shared report vectors reproduced by Python and JavaScript, leak checks, and a real-browser test (`docs/REPORT.md`);
 - the in-browser checker: 873 shared vectors, a no-network-while-checking test, and an offline test.
 
 CI runs lint, the suite on Python 3.11 and 3.13, a live start-up check of the server, the JavaScript conformance tests and the browser tests.

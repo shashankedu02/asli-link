@@ -3,6 +3,7 @@
 // All user-controlled text is inserted with textContent, never innerHTML.
 
 import { createChecker, LinkError } from "./asli.js";
+import { buildReport, reportHtml } from "./report.js";
 
 const form = document.getElementById("check");
 const textarea = document.getElementById("text");
@@ -116,6 +117,30 @@ function renderWording(items) {
   return card;
 }
 
+/** Report buttons for a flagged link. The report is built here from the result alone; nothing is sent anywhere. */
+function reportActions(data, index) {
+  const box = el("div", "report-actions");
+  const note = el("p", "hint", "Make a report you can send to the bank or Sanchar Saathi. It is a lead, not proof, and leaves out your message and the link's path and query.");
+  const make = () => buildReport(JSON.parse(JSON.stringify(data)), index, new Date().toISOString().replace(/\.\d+Z$/, "Z"));
+  const json = el("button", "ghost", "Download report (JSON)");
+  json.type = "button";
+  json.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(make(), null, 2)], { type: "application/json" });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "asli-link-report.json" });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  const print = el("button", "ghost", "Open printable report");
+  print.type = "button";
+  print.addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([reportHtml(make())], { type: "text/html" }));
+    window.open(url, "_blank", "noopener");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+  box.append(note, json, print);
+  return box;
+}
+
 function renderResult(data) {
   result.replaceChildren();
   if (!data.links.length) {
@@ -136,8 +161,9 @@ function renderResult(data) {
   }
   result.append(summary);
   if (data.wording && data.wording.length) result.append(renderWording(data.wording));
-  for (const link of data.links) {
+  for (const [index, link] of data.links.entries()) {
     const card = renderLink(link);
+    if (link.verdict === "impersonation_signals") card.append(reportActions(data, index));
     // With one link the summary already carries the verdict; the card keeps only the evidence.
     if (data.links.length === 1) card.classList.add("single");
     result.append(card);

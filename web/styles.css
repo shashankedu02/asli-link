@@ -137,3 +137,8 @@ textarea:focus-visible { border-color: var(--navy); }
   .card { padding: 16px; }
   .top nav { gap: 12px; }
 }
+
+.report-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.report-actions .hint { flex-basis: 100%; }
+.report-actions .ghost { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; min-height: 40px; }
+.report-actions .ghost:hover { border-color: currentColor; }

@@ -193,3 +193,37 @@ test("wording box appears beside the verdict, says it is not a verdict, and send
   assert.equal(await page.locator("#result .wording").count(), 0);
   await context.close();
 });
+
+test("a flagged link offers a report that leaves out the message and the query, and makes no request", async () => {
+  const context = await browser.newContext({ acceptDownloads: true });
+  const { page, errors } = await openPage(context);
+  const requests = [];
+  page.on("request", (r) => requests.push(r.url()));
+  await page.fill("#text", "SBI KYC expiring, click http://sbi-kyc.example.com/login?token=SECRET123 now");
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await page.waitForSelector("#result .report-actions");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download report (JSON)" }).click()]);
+  const text = await readFile(await download.path(), "utf8");
+  const report = JSON.parse(text);
+  assert.equal(report.verdict, "impersonation_signals");
+  assert.equal(report.address, "http://sbi-kyc.example.com");
+  for (const leaked of ["SECRET123", "KYC expiring", "/login"]) assert.ok(!text.includes(leaked), leaked);
+  assert.match(report.statement, /lead, not proof/);
+  assert.deepEqual(requests.filter((u) => !u.startsWith("blob:")), []);
+  assert.deepEqual(errors, []);
+
+  // The printable page opens in a new tab from a blob URL.
+  const [popup] = await Promise.all([context.waitForEvent("page"), page.getByRole("button", { name: "Open printable report" }).click()]);
+  await popup.waitForLoadState();
+  assert.match(await popup.locator("body").innerText(), /Lead, not proof/);
+  await context.close();
+});
+
+test("clean and official links offer no report", async () => {
+  const context = await browser.newContext();
+  const { page } = await openPage(context);
+  await page.getByRole("button", { name: "A real .bank.in link" }).click();
+  await page.waitForSelector("#result .summary-label");
+  assert.equal(await page.locator("#result .report-actions").count(), 0);
+  await context.close();
+});

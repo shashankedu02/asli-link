@@ -2,12 +2,13 @@
 // checker opens and works with no network. Requests are answered from the network first (so updates arrive as soon
 // as you are online) and fall back to the cache. Nothing a person pastes goes through here: checks never make a request.
 
-const CACHE = "asli-link-v2";
+const CACHE = "asli-link-v3";
 const FILES = [
   "./",
   "manifest.webmanifest",
   "static/app.js",
   "static/asli.js",
+  "static/report.js",
   "static/unicode_tables.js",
   "static/styles.css",
   "static/icons/icon-192.png",
