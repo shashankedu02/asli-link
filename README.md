@@ -75,7 +75,7 @@ For a link with impersonation signals the page can produce a JSON and printable 
 
 The web page checks messages **in your browser** (`web/asli.js`). Nothing you paste is uploaded, no link is opened, and the
 page works with the network switched off once it has loaded. Headless-browser tests record every request and fail if a
-check makes one. The JavaScript checker is held to the Python one by a shared file of 908 test cases that both must
+check makes one. The JavaScript checker is held to the Python one by a shared file of 924 test cases that both must
 reproduce. It is also an installable offline app that can receive a shared message (tested in headless Chrome; not yet verified on a real phone). Measured sizes and what is not measured: [docs/ON_DEVICE.md](docs/ON_DEVICE.md).
 
 ## Run it
@@ -119,7 +119,7 @@ The suite covers:
 - the API contract, security headers, and that pasted text is never logged;
 - the evaluation harness: its cases and recorded results must match a fresh run;
 - the evidence report: 8 shared report vectors reproduced by Python and JavaScript, leak checks, and a real-browser test (`docs/REPORT.md`);
-- the in-browser checker: 908 shared vectors, a no-network-while-checking test, and an offline test.
+- the in-browser checker: 924 shared vectors, a no-network-while-checking test, and an offline test.
 
 CI runs lint, the suite on Python 3.11 and 3.13, a live start-up check of the server, the JavaScript conformance tests and the browser tests.
 
@@ -139,7 +139,7 @@ CI runs lint, the suite on Python 3.11 and 3.13, a live start-up check of the se
 
 ## Evaluation
 
-`python scripts/evaluate.py` runs the checker over 271 labelled cases (`eval/cases.csv`) and writes
+`python scripts/evaluate.py` runs the checker over 287 labelled cases (`eval/cases.csv`) and writes
 [`docs/EVALUATION.md`](docs/EVALUATION.md). The report lists every case that did not match its label.
 **Trade-off, measured both ways:** a message that names a bank beside an unrelated link used to be flagged as impersonation (9 of 9 handwritten benign messages of that kind). It is now "not recognised" with the mismatch stated, unless the address itself corroborates it (another impersonation signal or lure words in the address). The cost: an impostor on a bland address (for example `random-shop.in`) is no longer flagged, which is a miss listed in the report. The sets are small and handwritten for this evaluation.
 
@@ -168,7 +168,8 @@ limit deliberately ignores, and a link in a message that names a bank is flagged
 
 - [ ] Live impostor monitor: watch Certificate Transparency logs for newly certified domains that imitate Indian banks
       and government services, with an analyst view and export.
-- [x] Evaluation harness: 271 labelled cases, reproducible, misses published (`docs/EVALUATION.md`).
+- [x] Real-world check on 789,054 listed phishing links: [numbers](docs/PUBLIC_PHISHING.md), [review](docs/PUBLIC_PHISHING_REVIEW.md), [protocol](docs/PUBLIC_PHISHING_PROTOCOL.md). A prediction was missed and is stated.
+- [x] Evaluation harness: 287 labelled cases, reproducible, misses published (`docs/EVALUATION.md`).
 - [ ] Real-world evaluation: precision on a labelled sample of monitor output; recall on known Indian-brand phishing
       URLs from public feeds. Raw labels committed.
 - [ ] Expand the curated registry (all scheduled banks, more departments), each entry with a source.

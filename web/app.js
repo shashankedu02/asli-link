@@ -26,6 +26,7 @@ const SIGNAL_TITLES = {
   lookalike_label: "Lookalike spelling",
   mixed_script: "Mixed alphabets",
   claim_mismatch: "Message and link disagree",
+  official_domain_in_path: "Official address inside another site",
   lure_words: "Phishing-style words",
   raw_ip: "Bare IP address",
 };

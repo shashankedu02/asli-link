@@ -68,6 +68,29 @@ BATCH2_BENIGN = [
     "https://www.sbicard.com/",
 ]
 
+# Batch 3 (added AFTER the real-phishing review showed official addresses written into another site's path, so this is tuned on what was seen, not a blind test).
+# Impostors use registry domains in the path; benign cases include the honest cost: a page that merely mentions a bank domain in its path is flagged.
+BATCH3_IMPOSTOR = [
+    "http://check-acc6.example/h/netbanking.icicibank.com/NetbankingUpdateSession/index.html",
+    "http://evil.example/www.sbi.bank.in/login",
+    "https://secure-update.example/hdfc.bank.in/netbanking",
+    "https://login-portal.example/axis.bank.in/verify",
+    "http://kyc-now.example/www.incometax.gov.in/refund",
+    "https://track.example/r/uidai.gov.in/aadhaar-update",
+    "http://pay.example/kotak.bank.in/otp",
+    "https://x.example/pnb.bank.in/signin?next=1",
+]
+BATCH3_BENIGN = [
+    ("https://web.archive.org/web/2020/https://www.icicibank.com/", "benign"),
+    ("https://translate.google.com/translate?u=https://www.icicibank.com/", "benign"),
+    ("https://blog.example.com/best-icicibank.com-tips", "benign"),
+    ("https://example.com/posts/notsbi.bank.in-story", "benign"),
+    ("https://example.com/sbi.bank.in.pdf-guide", "benign"),
+    ("https://example.com/articles/how-banks-work", "benign"),
+    ("https://www.thehindu.com/business/sbi-news/article1.ece", "benign"),
+    ("https://en.wikipedia.org/wiki/Icicibank.com", "benign_but_flagged_by_design"),
+]
+
 OFFICIAL_BY_REGISTRY = {"www.irctc.co.in"}
 BENIGN_HAND = [
     "https://en.wikipedia.org/wiki/Reserve_Bank_of_India",
@@ -213,6 +236,10 @@ def build() -> list[dict]:
         "handwritten",
         "label corrected after the run (my mistake)",
     )
+    for text in BATCH3_IMPOSTOR:
+        add(text, "impostor", "batch3_official_domain_in_path", "handwritten")
+    for text, cat in BATCH3_BENIGN:
+        add(text, "benign", "batch3_" + cat, "handwritten")
     brands = ("sbi", "hdfc", "rbi", "kotak", "axis", "pnb", "punjab", "icici", "npci")
     for text in BENIGN_HAND:
         outside_url = re.sub(r"https?://\S+", "", text).lower()

@@ -33,6 +33,7 @@ const SEVERITY = {
 
 const IMPERSONATION_SIGNALS = new Set([
   "userinfo_trick",
+  "official_domain_in_path",
   "deceptive_suffix",
   "namespace_lookalike",
   "brand_token",
@@ -40,6 +41,44 @@ const IMPERSONATION_SIGNALS = new Set([
   "mixed_script",
   "claim_mismatch",
 ]);
+
+// Hosts that legitimately show another site's address in their path (archives and translators). Mirrors asli/checker.py.
+const PATH_EXEMPT_HOSTS = new Set(["web.archive.org", "archive.org", "archive.ph", "archive.is", "translate.goog", "translate.google.com"]);
+
+const isWord = (c) => c !== "" && (/[a-z0-9]/.test(c) || c === "-");
+
+/** True if the address in `text` ends at `end`: the next char is not a word char, and not a '.' that continues into more name. Mirrors _ends_address. */
+function endsAddress(text, end) {
+  const after = text[end] ?? "";
+  if (isWord(after)) return false;
+  return !(after === "." && end + 1 < text.length && /[a-z0-9]/.test(text[end + 1]));
+}
+
+/** True if `domain` appears in `path` as a whole address (not inside a longer word or domain). Mirrors path_mentions in asli/checker.py. */
+function pathMentions(path, domain) {
+  const text = path.toLowerCase();
+  let start = text.indexOf(domain);
+  while (start !== -1) {
+    if (!isWord(start ? text[start - 1] : "") && endsAddress(text, start + domain.length)) return true;
+    start = text.indexOf(domain, start + 1);
+  }
+  return false;
+}
+
+/** An address ending in a restricted namespace (for example www.incometax.gov.in) written in `path`, or null. Mirrors path_namespace_address. */
+function pathNamespaceAddress(path, suffix) {
+  const text = path.toLowerCase();
+  const marker = `.${suffix}`;
+  let start = text.indexOf(marker);
+  while (start !== -1) {
+    const end = start + marker.length;
+    let labelStart = start;
+    while (labelStart > 0 && (/[a-z0-9]/.test(text[labelStart - 1]) || "-.".includes(text[labelStart - 1]))) labelStart -= 1;
+    if (labelStart < start && endsAddress(text, end)) return text.slice(labelStart, end).replace(/^\.+/, "");
+    start = text.indexOf(marker, start + 1);
+  }
+  return null;
+}
 
 const NAMESPACE_LOOKALIKES = ["bankin", "bank-in", "bank_in", "govin", "gov-in", "gov_in", "nicin", "nic-in"];
 
@@ -793,6 +832,33 @@ export class Checker {
         message: "The address hides its real host after an '@'. Everything before the '@' is ignored by the browser.",
         evidence: { real_host: host },
       });
+    }
+
+    if (!PATH_EXEMPT_HOSTS.has(host) && link.path) {
+      for (const domain of [...this.registry.byDomain.keys()].sort()) {
+        if (parts.registrable !== domain && pathMentions(link.path, domain)) {
+          const entity = this.registry.byDomain.get(domain)[0];
+          result.signals.push({
+            id: "official_domain_in_path",
+            message: `The address path contains ${domain}, which belongs to ${entity.name}, but the site itself is ${parts.registrable ?? host}.`,
+            evidence: { entity: entity.name, domain },
+          });
+          break;
+        }
+      }
+      if (!has("official_domain_in_path")) {
+        for (const ns of this.registry.namespaces) {
+          const address = pathNamespaceAddress(link.path, ns.suffix);
+          if (address && parts.suffix !== ns.suffix) {
+            result.signals.push({
+              id: "official_domain_in_path",
+              message: `The address path contains ${address}, an address in the restricted .${ns.suffix} namespace, but the site itself is ${parts.registrable ?? host}.`,
+              evidence: { namespace: ns.suffix, domain: address },
+            });
+            break;
+          }
+        }
+      }
     }
 
     for (const ns of this.registry.namespaces) {

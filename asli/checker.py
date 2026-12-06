@@ -44,7 +44,53 @@ IMPERSONATION_SIGNALS = {
     "lookalike_label",
     "mixed_script",
     "claim_mismatch",
+    "official_domain_in_path",
 }
+
+# Hosts that legitimately show another site's address in their path (archives and translators). shortcut: a short fixed list, extend when a real case appears.
+PATH_EXEMPT_HOSTS = frozenset(
+    {"web.archive.org", "archive.org", "archive.ph", "archive.is", "translate.goog", "translate.google.com"}
+)
+
+
+def _word(c: str) -> bool:
+    return c != "" and (c.isalnum() or c == "-")
+
+
+def _ends_address(text: str, end: int) -> bool:
+    """True if the address in `text` ends at `end`: next char is not a word char, and not a '.' that continues into more name."""
+    after = text[end] if end < len(text) else ""
+    if _word(after):
+        return False
+    return not (after == "." and end + 1 < len(text) and text[end + 1].isalnum())
+
+
+def path_mentions(path: str, domain: str) -> bool:
+    """True if `domain` appears in `path` as a whole address (not inside a longer word or longer domain). Mirrored in web/asli.js."""
+    text = path.lower()
+    start = text.find(domain)
+    while start != -1:
+        if not _word(text[start - 1] if start else "") and _ends_address(text, start + len(domain)):
+            return True
+        start = text.find(domain, start + 1)
+    return False
+
+
+def path_namespace_address(path: str, suffix: str) -> str | None:
+    """An address ending in a restricted namespace (e.g. 'www.incometax.gov.in') written in `path`, or None. Mirrored in web/asli.js."""
+    text = path.lower()
+    marker = f".{suffix}"
+    start = text.find(marker)
+    while start != -1:
+        end = start + len(marker)
+        label_start = start
+        while label_start > 0 and (text[label_start - 1].isalnum() or text[label_start - 1] in "-."):
+            label_start -= 1
+        if label_start < start and _ends_address(text, end):
+            return text[label_start:end].lstrip(".")
+        start = text.find(marker, start + 1)
+    return None
+
 
 _NAMESPACE_LOOKALIKES = ("bankin", "bank-in", "bank_in", "govin", "gov-in", "gov_in", "nicin", "nic-in")
 
@@ -343,6 +389,31 @@ class Checker:
                     {"real_host": host},
                 )
             )
+
+        # An official address written into the path of another site: other.example/x/netbanking.icicibank.co.in/login
+        if host not in PATH_EXEMPT_HOSTS and link.path:
+            for domain, (entity, _) in sorted(self.registry._by_domain.items()):
+                if parts.registrable != domain and path_mentions(link.path, domain):
+                    result.signals.append(
+                        Signal(
+                            "official_domain_in_path",
+                            f"The address path contains {domain}, which belongs to {entity.name}, but the site itself is {parts.registrable or host}.",
+                            {"entity": entity.name, "domain": domain},
+                        )
+                    )
+                    break
+            else:
+                for ns in self.registry.namespaces:
+                    address = path_namespace_address(link.path, ns.suffix)
+                    if address and parts.suffix != ns.suffix:
+                        result.signals.append(
+                            Signal(
+                                "official_domain_in_path",
+                                f"The address path contains {address}, an address in the restricted .{ns.suffix} namespace, but the site itself is {parts.registrable or host}.",
+                                {"namespace": ns.suffix, "domain": address},
+                            )
+                        )
+                        break
 
         # Official-looking namespace text in the wrong place: sbi.bank.in.secure-login.xyz, incometax.gov.in-refund.com
         for ns in self.registry.namespaces:

@@ -2035,8 +2035,152 @@
    "truth": "official"
   },
   {
-   "category": "plain_benign",
+   "category": "batch3_official_domain_in_path",
    "id": "C0227",
+   "note": "",
+   "outcome": "flagged",
+   "provenance": "handwritten",
+   "text": "http://check-acc6.example/h/netbanking.icicibank.com/NetbankingUpdateSession/index.html",
+   "truth": "impostor"
+  },
+  {
+   "category": "batch3_official_domain_in_path",
+   "id": "C0228",
+   "note": "",
+   "outcome": "flagged",
+   "provenance": "handwritten",
+   "text": "http://evil.example/www.sbi.bank.in/login",
+   "truth": "impostor"
+  },
+  {
+   "category": "batch3_official_domain_in_path",
+   "id": "C0229",
+   "note": "",
+   "outcome": "flagged",
+   "provenance": "handwritten",
+   "text": "https://secure-update.example/hdfc.bank.in/netbanking",
+   "truth": "impostor"
+  },
+  {
+   "category": "batch3_official_domain_in_path",
+   "id": "C0230",
+   "note": "",
+   "outcome": "flagged",
+   "provenance": "handwritten",
+   "text": "https://login-portal.example/axis.bank.in/verify",
+   "truth": "impostor"
+  },
+  {
+   "category": "batch3_official_domain_in_path",
+   "id": "C0231",
+   "note": "",
+   "outcome": "flagged",
+   "provenance": "handwritten",
+   "text": "http://kyc-now.example/www.incometax.gov.in/refund",
+   "truth": "impostor"
+  },
+  {
+   "category": "batch3_official_domain_in_path",
+   "id": "C0232",
+   "note": "",
+   "outcome": "flagged",
+   "provenance": "handwritten",
+   "text": "https://track.example/r/uidai.gov.in/aadhaar-update",
+   "truth": "impostor"
+  },
+  {
+   "category": "batch3_official_domain_in_path",
+   "id": "C0233",
+   "note": "",
+   "outcome": "flagged",
+   "provenance": "handwritten",
+   "text": "http://pay.example/kotak.bank.in/otp",
+   "truth": "impostor"
+  },
+  {
+   "category": "batch3_official_domain_in_path",
+   "id": "C0234",
+   "note": "",
+   "outcome": "flagged",
+   "provenance": "handwritten",
+   "text": "https://x.example/pnb.bank.in/signin?next=1",
+   "truth": "impostor"
+  },
+  {
+   "category": "batch3_benign",
+   "id": "C0235",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://web.archive.org/web/2020/https://www.icicibank.com/",
+   "truth": "benign"
+  },
+  {
+   "category": "batch3_benign",
+   "id": "C0236",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://translate.google.com/translate?u=https://www.icicibank.com/",
+   "truth": "benign"
+  },
+  {
+   "category": "batch3_benign",
+   "id": "C0237",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://blog.example.com/best-icicibank.com-tips",
+   "truth": "benign"
+  },
+  {
+   "category": "batch3_benign",
+   "id": "C0238",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://example.com/posts/notsbi.bank.in-story",
+   "truth": "benign"
+  },
+  {
+   "category": "batch3_benign",
+   "id": "C0239",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://example.com/sbi.bank.in.pdf-guide",
+   "truth": "benign"
+  },
+  {
+   "category": "batch3_benign",
+   "id": "C0240",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://example.com/articles/how-banks-work",
+   "truth": "benign"
+  },
+  {
+   "category": "batch3_benign",
+   "id": "C0241",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.thehindu.com/business/sbi-news/article1.ece",
+   "truth": "benign"
+  },
+  {
+   "category": "batch3_benign_but_flagged_by_design",
+   "id": "C0242",
+   "note": "",
+   "outcome": "flagged",
+   "provenance": "handwritten",
+   "text": "https://en.wikipedia.org/wiki/Icicibank.com",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0243",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2045,7 +2189,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0228",
+   "id": "C0244",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2054,7 +2198,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0229",
+   "id": "C0245",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2063,7 +2207,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0230",
+   "id": "C0246",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2072,7 +2216,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0231",
+   "id": "C0247",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2081,7 +2225,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0232",
+   "id": "C0248",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2090,7 +2234,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0233",
+   "id": "C0249",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2099,7 +2243,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0234",
+   "id": "C0250",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2108,7 +2252,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0235",
+   "id": "C0251",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2117,7 +2261,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0236",
+   "id": "C0252",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2126,7 +2270,7 @@
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0237",
+   "id": "C0253",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2135,7 +2279,7 @@
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0238",
+   "id": "C0254",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2144,7 +2288,7 @@
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0239",
+   "id": "C0255",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2153,7 +2297,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0240",
+   "id": "C0256",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2162,7 +2306,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0241",
+   "id": "C0257",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2171,7 +2315,7 @@
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0242",
+   "id": "C0258",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2180,7 +2324,7 @@
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0243",
+   "id": "C0259",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2189,7 +2333,7 @@
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0244",
+   "id": "C0260",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2198,7 +2342,7 @@
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0245",
+   "id": "C0261",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2207,7 +2351,7 @@
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0246",
+   "id": "C0262",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2216,7 +2360,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0247",
+   "id": "C0263",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2225,7 +2369,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0248",
+   "id": "C0264",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2234,7 +2378,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0249",
+   "id": "C0265",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2243,7 +2387,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0250",
+   "id": "C0266",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2252,7 +2396,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0251",
+   "id": "C0267",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2261,7 +2405,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0252",
+   "id": "C0268",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2270,7 +2414,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0253",
+   "id": "C0269",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2279,7 +2423,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0254",
+   "id": "C0270",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2288,7 +2432,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0255",
+   "id": "C0271",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2297,7 +2441,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0256",
+   "id": "C0272",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2306,7 +2450,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0257",
+   "id": "C0273",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2315,7 +2459,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0258",
+   "id": "C0274",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2324,7 +2468,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0259",
+   "id": "C0275",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2333,7 +2477,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0260",
+   "id": "C0276",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2342,7 +2486,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0261",
+   "id": "C0277",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2351,7 +2495,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0262",
+   "id": "C0278",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2360,7 +2504,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0263",
+   "id": "C0279",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2369,7 +2513,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0264",
+   "id": "C0280",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2378,7 +2522,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0265",
+   "id": "C0281",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2387,7 +2531,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0266",
+   "id": "C0282",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2396,7 +2540,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0267",
+   "id": "C0283",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2405,7 +2549,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0268",
+   "id": "C0284",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2414,7 +2558,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0269",
+   "id": "C0285",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2423,7 +2567,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0270",
+   "id": "C0286",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2432,7 +2576,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0271",
+   "id": "C0287",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2440,12 +2584,18 @@
    "truth": "official"
   }
  ],
- "n_cases": 271,
+ "n_cases": 287,
  "registry_version": "2026-11-18",
  "summary": {
   "by_category": {
    "benign/batch2_benign": {
     "not_recognised": 14
+   },
+   "benign/batch3_benign": {
+    "not_recognised": 7
+   },
+   "benign/batch3_benign_but_flagged_by_design": {
+    "flagged": 1
    },
    "benign/benign_bank_mention": {
     "not_recognised": 9
@@ -2473,6 +2623,9 @@
    },
    "impostor/batch2_userinfo_trick": {
     "flagged": 2
+   },
+   "impostor/batch3_official_domain_in_path": {
+    "flagged": 8
    },
    "impostor/brand_as_subdomain": {
     "flagged": 25
@@ -2518,16 +2671,17 @@
   },
   "by_provenance_truth": {
    "handwritten/benign": {
-    "n": 57,
-    "not_recognised": 57
+    "flagged": 1,
+    "n": 65,
+    "not_recognised": 64
    },
    "handwritten/hidden": {
     "cannot_check": 2,
     "n": 2
    },
    "handwritten/impostor": {
-    "flagged": 26,
-    "n": 27,
+    "flagged": 34,
+    "n": 35,
     "not_recognised": 1
    },
    "handwritten/official": {
@@ -2612,6 +2766,14 @@
     "provenance": "handwritten",
     "text": "Your HDFC card is blocked, verify: https://random-shop.in/x",
     "truth": "impostor"
+   },
+   {
+    "category": "batch3_benign_but_flagged_by_design",
+    "id": "C0242",
+    "outcome": "flagged",
+    "provenance": "handwritten",
+    "text": "https://en.wikipedia.org/wiki/Icicibank.com",
+    "truth": "benign"
    }
   ],
   "impostor_judged_official": 0
