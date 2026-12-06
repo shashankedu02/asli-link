@@ -102,7 +102,11 @@ def test_static_files_cannot_escape_their_folder(path):
     """Path traversal: nothing outside the web folder (server code, .git, requirements) may ever be served."""
     response = client.get(path)
     assert response.status_code in (400, 404, 422)
-    assert b"FastAPI" not in response.content and b"fastapi" not in response.content and b"[core]" not in response.content
+    assert (
+        b"FastAPI" not in response.content
+        and b"fastapi" not in response.content
+        and b"[core]" not in response.content
+    )
 
 
 def test_range_header_flood_is_cheap():
