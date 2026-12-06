@@ -60,8 +60,10 @@ jobs:
           python scripts/gen_unicode_tables.py
           git diff --exit-code web/unicode_tables.js
       - name: Build the static site
-        run: python scripts/build_site.py
-      - name: Browser tests (no request when checking, works offline)
+        run: |
+          python scripts/build_site.py
+          python scripts/build_extension.py
+      - name: Browser tests (site, and the extension loaded unpacked)
         run: |
           npm install --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium

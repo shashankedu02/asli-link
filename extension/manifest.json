@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Asli Link: check a link or message",
+  "version": "0.1.0",
+  "description": "Checks links in a message against official .bank.in, .gov.in and a curated list. Runs on your device; nothing is sent anywhere.",
+  "action": { "default_popup": "popup.html", "default_title": "Asli Link" },
+  "permissions": ["activeTab"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "icons": { "128": "icons/icon-192.png" }
+}

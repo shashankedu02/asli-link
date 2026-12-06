@@ -61,6 +61,8 @@ PIN or password by link, and official sites can be compromised. The interface us
 | `claim_mismatch`: the message names a bank or office, but the link goes elsewhere | "Your HDFC card is blocked: https://random-shop.in" |
 
 Phishing-style words (`kyc`, `verify`, `refund`, …) are reported as extra evidence, never as a verdict on their own.
+**Browser extension (Chrome or Edge, load unpacked):** `python scripts/build_extension.py`, then load `dist/extension` from `chrome://extensions` with Developer mode on. It is a popup that checks pasted text or the current tab's address with the same checker and data as the site; its only permission is `activeTab`, it has no host permissions, and a content-security policy blocks everything except its own files. A headless-Chrome test loads it unpacked, checks verdicts, and confirms no request leaves the extension. Not published to any store, and not tested on Edge, Firefox or a phone.
+
 Full rules and design decisions: [docs/RULES.md](docs/RULES.md). What was attacked, the one real crash the fuzzing found (and its fix), and what is not covered: [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
 Beside the verdict, a separate box lists **wording signals** in the message text (account-block threats, KYC or PAN demands, prize or refund lures, deadline pressure, requests for an OTP), in English and Hindi written in English letters. They are evidence only: switching them off leaves every verdict identical (tested), and genuine-style bank messages such as "never share your OTP" are tested to stay quiet. They miss other languages and new wording; the test messages were written for the tests, not collected from real people. See [docs/WORDING.md](docs/WORDING.md).

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asli Link</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Asli Link</h1>
+  <p class="muted">Paste a message or a link. The check runs in this popup; nothing is sent anywhere.</p>
+  <label for="text">Message or link</label>
+  <textarea id="text" rows="4" maxlength="5000" autofocus></textarea>
+  <div class="row">
+    <button id="check" class="primary">Check</button>
+    <button id="tab" type="button">Use this tab's address</button>
+  </div>
+  <div id="result" aria-live="polite"></div>
+  <p class="muted small">Not recognised is not the same as safe. This tool never says a link is safe.</p>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
