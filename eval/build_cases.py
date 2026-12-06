@@ -26,6 +26,48 @@ FIELDS = ["id", "text", "truth", "category", "provenance", "note"]
 
 # Handwritten false-alarm set: ordinary links and messages that mention banks, taxes or payments but are not impersonation. Written for
 # this evaluation (not collected from real messages), to measure how often the checker raises a flag it should not.
+
+# Batch 2 (7 Dec): written by hand BEFORE running the checker on them, in styles seen in public scam warnings, and not adjusted afterwards.
+# Whatever the checker does with them is reported as it came out, misses included. Still written by the tool's author, so not independent.
+BATCH2_IMPOSTOR = [
+    ("https://icici-netbanking-login.com/", "brand_in_hyphen_domain"),
+    ("http://hdfcbank-rewards.in/redeem", "brand_in_hyphen_domain"),
+    ("https://axisbank.com.kyc-update.in/", "deceptive_suffix"),
+    ("https://login.sbi.co.in.verify-id.net/", "deceptive_suffix"),
+    ("http://incometax.gov.in.refund-status.top/", "deceptive_suffix"),
+    ("https://uidai.gov.in.aadhaar-update.xyz/", "deceptive_suffix"),
+    ("https://www.epfindia-claim.com/", "brand_in_hyphen_domain"),
+    ("https://parivahan-challan-pay.in/", "brand_in_hyphen_domain"),
+    ("http://sbi.bank.in@evil-collector.site/", "userinfo_trick"),
+    ("https://kotak.bank.in:secure@pay-now.top/", "userinfo_trick"),
+    ("https://s\u0430i.bank.in.example.org/", "homoglyph_label"),
+    ("https://\u0430xisbank.example.com/login", "homoglyph_label"),
+    ("https://pnb-bank-in.com/", "namespace_lookalike"),
+    ("https://canarabankin.com/", "namespace_lookalike"),
+    ("https://yesbank.govin.com/", "namespace_lookalike"),
+    ("https://digilocker-verify.in/", "brand_in_hyphen_domain"),
+    ("https://passportseva-appointment.com/", "brand_in_hyphen_domain"),
+    ("https://pmkisan-registration.online/", "brand_in_hyphen_domain"),
+    ("https://npci-upi-refund.com/", "brand_in_hyphen_domain"),
+    ("http://rbi-grievance-portal.top/", "brand_in_hyphen_domain"),
+]
+BATCH2_BENIGN = [
+    "https://docs.python.org/3/library/ipaddress.html",
+    "https://stackoverflow.com/questions/1/how-to-parse-a-url",
+    "https://www.nytimes.com/section/business",
+    "https://www.hindustantimes.com/business/sbi-shares-1.html",
+    "https://www.business-standard.com/finance/news/rbi-policy-2.html",
+    "https://www.youtube.com/watch?v=abc123",
+    "https://maps.google.com/?q=bank+near+me",
+    "https://www.amazon.in/dp/B000000001",
+    "https://www.flipkart.com/offers-store",
+    "https://github.com/rbi-open-data/dataset",
+    "Meet me at the axis of the road; map: https://www.openstreetmap.org/#map=15/12.9/77.6",
+    "The kotak pattern in sewing: https://en.wikipedia.org/wiki/Quilting",
+    "Reading about UPI: https://en.wikipedia.org/wiki/Unified_Payments_Interface",
+    "https://www.sbicard.com/",
+]
+
 OFFICIAL_BY_REGISTRY = {"www.irctc.co.in"}
 BENIGN_HAND = [
     "https://en.wikipedia.org/wiki/Reserve_Bank_of_India",
@@ -159,6 +201,18 @@ def build() -> list[dict]:
     ]
     for text, truth, cat in hand:
         add(text, truth, cat, "handwritten")
+    for text, cat in BATCH2_IMPOSTOR:
+        add(text, "impostor", "batch2_" + cat, "handwritten")
+    for text in BATCH2_BENIGN:
+        add(text, "benign", "batch2_benign", "handwritten")
+    # Label corrected AFTER the run: I wrote this as "benign", but hdfcbank.com is HDFC's own domain and is in the registry, so "official" is right.
+    add(
+        "https://netbanking.hdfcbank.com/netbanking/",
+        "official",
+        "official_domain",
+        "handwritten",
+        "label corrected after the run (my mistake)",
+    )
     brands = ("sbi", "hdfc", "rbi", "kotak", "axis", "pnb", "punjab", "icici", "npci")
     for text in BENIGN_HAND:
         outside_url = re.sub(r"https?://\S+", "", text).lower()

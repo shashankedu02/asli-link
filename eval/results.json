@@ -1720,318 +1720,318 @@
    "truth": "hidden"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_brand_in_hyphen_domain",
    "id": "C0192",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "https://en.wikipedia.org/wiki/Reserve_Bank_of_India",
-   "truth": "benign"
+   "text": "https://icici-netbanking-login.com/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_brand_in_hyphen_domain",
    "id": "C0193",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "https://en.wikipedia.org/wiki/Axis_Bank",
-   "truth": "benign"
+   "text": "http://hdfcbank-rewards.in/redeem",
+   "truth": "impostor"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_deceptive_suffix",
    "id": "C0194",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "https://en.wikipedia.org/wiki/Kotak_Mahindra_Bank",
-   "truth": "benign"
+   "text": "https://axisbank.com.kyc-update.in/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_deceptive_suffix",
    "id": "C0195",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "https://en.wikipedia.org/wiki/Punjab_National_Bank",
-   "truth": "benign"
+   "text": "https://login.sbi.co.in.verify-id.net/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_deceptive_suffix",
    "id": "C0196",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "https://www.thehindu.com/business/Economy/rbi-keeps-repo-rate-unchanged/article1.ece",
-   "truth": "benign"
+   "text": "http://incometax.gov.in.refund-status.top/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_deceptive_suffix",
    "id": "C0197",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "https://economictimes.indiatimes.com/industry/banking/finance/banking/sbi-q2-results/articleshow/1.cms",
-   "truth": "benign"
+   "text": "https://uidai.gov.in.aadhaar-update.xyz/",
+   "truth": "impostor"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_brand_in_hyphen_domain",
    "id": "C0198",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "https://www.livemint.com/money/personal-finance/how-to-file-itr-11.html",
-   "truth": "benign"
+   "text": "https://www.epfindia-claim.com/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_brand_in_hyphen_domain",
    "id": "C0199",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "https://www.moneycontrol.com/news/business/hdfc-bank-shares-rise-1.html",
-   "truth": "benign"
+   "text": "https://parivahan-challan-pay.in/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_userinfo_trick",
    "id": "C0200",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "https://www.ndtv.com/business/rbi-new-rules-for-digital-lending",
-   "truth": "benign"
+   "text": "http://sbi.bank.in@evil-collector.site/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_userinfo_trick",
    "id": "C0201",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "https://timesofindia.indiatimes.com/business/india-business/sbi-hikes-fd-rates/articleshow/2.cms",
-   "truth": "benign"
+   "text": "https://kotak.bank.in:secure@pay-now.top/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_bank_mention",
+   "category": "batch2_homoglyph_label",
    "id": "C0202",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "My bank is SBI and I like their app, see https://play.google.com/store/apps/details?id=com.sbi.lotusintouch",
-   "truth": "benign"
+   "text": "https://s\u0430i.bank.in.example.org/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_bank_mention",
+   "category": "batch2_homoglyph_label",
    "id": "C0203",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "I read about the HDFC merger here https://www.bbc.com/news/business-61000000",
-   "truth": "benign"
+   "text": "https://\u0430xisbank.example.com/login",
+   "truth": "impostor"
   },
   {
-   "category": "benign_bank_mention",
+   "category": "batch2_namespace_lookalike",
    "id": "C0204",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "Our company account is with ICICI. Invoice is at https://docs.google.com/document/d/abc123/edit",
-   "truth": "benign"
+   "text": "https://pnb-bank-in.com/",
+   "truth": "impostor"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_namespace_lookalike",
    "id": "C0205",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "Tax filing guide for beginners https://www.youtube.com/watch?v=abc123",
-   "truth": "benign"
+   "text": "https://canarabankin.com/",
+   "truth": "impostor"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_namespace_lookalike",
    "id": "C0206",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "Tutorial: how UPI works https://www.youtube.com/watch?v=def456",
-   "truth": "benign"
+   "text": "https://yesbank.govin.com/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_bank_mention",
+   "category": "batch2_brand_in_hyphen_domain",
    "id": "C0207",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "Thread about NPCI and UPI limits https://twitter.com/user/status/123456789",
-   "truth": "benign"
+   "text": "https://digilocker-verify.in/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_bank_mention",
+   "category": "batch2_brand_in_hyphen_domain",
    "id": "C0208",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "Meeting notes on the PNB audit https://notion.so/team/audit-notes-1234",
-   "truth": "benign"
+   "text": "https://passportseva-appointment.com/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_bank_mention",
+   "category": "batch2_brand_in_hyphen_domain",
    "id": "C0209",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "Slides for the Kotak case study https://www.slideshare.net/user/kotak-case-study",
-   "truth": "benign"
+   "text": "https://pmkisan-registration.online/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_bank_mention",
+   "category": "batch2_brand_in_hyphen_domain",
    "id": "C0210",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "Check the RBI circular summary on https://www.linkedin.com/pulse/rbi-circular-summary",
-   "truth": "benign"
+   "text": "https://npci-upi-refund.com/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_bank_mention",
+   "category": "batch2_brand_in_hyphen_domain",
    "id": "C0211",
    "note": "",
-   "outcome": "not_recognised",
+   "outcome": "flagged",
    "provenance": "handwritten",
-   "text": "SBI mutual fund factsheet https://www.amfiindia.com/research-information/mf-data",
-   "truth": "benign"
+   "text": "http://rbi-grievance-portal.top/",
+   "truth": "impostor"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_benign",
    "id": "C0212",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.google.com/search?q=sbi+branch+near+me",
+   "text": "https://docs.python.org/3/library/ipaddress.html",
    "truth": "benign"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_benign",
    "id": "C0213",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.google.com/maps/search/hdfc+atm",
+   "text": "https://stackoverflow.com/questions/1/how-to-parse-a-url",
    "truth": "benign"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_benign",
    "id": "C0214",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://github.com/numpy/numpy/issues/1",
+   "text": "https://www.nytimes.com/section/business",
    "truth": "benign"
   },
   {
-   "category": "benign_with_brand_in_path",
+   "category": "batch2_benign",
    "id": "C0215",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://stackoverflow.com/questions/1/how-to-parse-rbi-csv",
+   "text": "https://www.hindustantimes.com/business/sbi-shares-1.html",
    "truth": "benign"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_benign",
    "id": "C0216",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.flipkart.com/apple-iphone/p/itm1",
+   "text": "https://www.business-standard.com/finance/news/rbi-policy-2.html",
    "truth": "benign"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_benign",
    "id": "C0217",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.amazon.in/dp/B000000000",
+   "text": "https://www.youtube.com/watch?v=abc123",
    "truth": "benign"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_benign",
    "id": "C0218",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.swiggy.com/restaurants/abc",
+   "text": "https://maps.google.com/?q=bank+near+me",
    "truth": "benign"
   },
   {
-   "category": "official_domain",
+   "category": "batch2_benign",
    "id": "C0219",
-   "note": "namespace_or_registry",
-   "outcome": "official",
+   "note": "",
+   "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.irctc.co.in/nget/train-search",
-   "truth": "official"
+   "text": "https://www.amazon.in/dp/B000000001",
+   "truth": "benign"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_benign",
    "id": "C0220",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.makemytrip.com/flights/",
+   "text": "https://www.flipkart.com/offers-store",
    "truth": "benign"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_benign",
    "id": "C0221",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.zomato.com/bangalore/restaurants",
+   "text": "https://github.com/rbi-open-data/dataset",
    "truth": "benign"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_benign",
    "id": "C0222",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.netflix.com/in/",
+   "text": "Meet me at the axis of the road; map: https://www.openstreetmap.org/#map=15/12.9/77.6",
    "truth": "benign"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_benign",
    "id": "C0223",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.nptel.ac.in/courses/106",
+   "text": "The kotak pattern in sewing: https://en.wikipedia.org/wiki/Quilting",
    "truth": "benign"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_benign",
    "id": "C0224",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://vtu.ac.in/en/",
+   "text": "Reading about UPI: https://en.wikipedia.org/wiki/Unified_Payments_Interface",
    "truth": "benign"
   },
   {
-   "category": "plain_benign",
+   "category": "batch2_benign",
    "id": "C0225",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
-   "text": "https://www.iitb.ac.in/",
+   "text": "https://www.sbicard.com/",
    "truth": "benign"
   },
   {
    "category": "official_domain",
    "id": "C0226",
-   "note": "namespace_or_registry",
+   "note": "label corrected after the run (my mistake)",
    "outcome": "official",
    "provenance": "handwritten",
-   "text": "https://www.isro.gov.in/",
+   "text": "https://netbanking.hdfcbank.com/netbanking/",
    "truth": "official"
   },
   {
@@ -2040,12 +2040,327 @@
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
+   "text": "https://en.wikipedia.org/wiki/Reserve_Bank_of_India",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0228",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://en.wikipedia.org/wiki/Axis_Bank",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0229",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://en.wikipedia.org/wiki/Kotak_Mahindra_Bank",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0230",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://en.wikipedia.org/wiki/Punjab_National_Bank",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0231",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.thehindu.com/business/Economy/rbi-keeps-repo-rate-unchanged/article1.ece",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0232",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://economictimes.indiatimes.com/industry/banking/finance/banking/sbi-q2-results/articleshow/1.cms",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0233",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.livemint.com/money/personal-finance/how-to-file-itr-11.html",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0234",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.moneycontrol.com/news/business/hdfc-bank-shares-rise-1.html",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0235",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.ndtv.com/business/rbi-new-rules-for-digital-lending",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0236",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://timesofindia.indiatimes.com/business/india-business/sbi-hikes-fd-rates/articleshow/2.cms",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_bank_mention",
+   "id": "C0237",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "My bank is SBI and I like their app, see https://play.google.com/store/apps/details?id=com.sbi.lotusintouch",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_bank_mention",
+   "id": "C0238",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "I read about the HDFC merger here https://www.bbc.com/news/business-61000000",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_bank_mention",
+   "id": "C0239",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "Our company account is with ICICI. Invoice is at https://docs.google.com/document/d/abc123/edit",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0240",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "Tax filing guide for beginners https://www.youtube.com/watch?v=abc123",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0241",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "Tutorial: how UPI works https://www.youtube.com/watch?v=def456",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_bank_mention",
+   "id": "C0242",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "Thread about NPCI and UPI limits https://twitter.com/user/status/123456789",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_bank_mention",
+   "id": "C0243",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "Meeting notes on the PNB audit https://notion.so/team/audit-notes-1234",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_bank_mention",
+   "id": "C0244",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "Slides for the Kotak case study https://www.slideshare.net/user/kotak-case-study",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_bank_mention",
+   "id": "C0245",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "Check the RBI circular summary on https://www.linkedin.com/pulse/rbi-circular-summary",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_bank_mention",
+   "id": "C0246",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "SBI mutual fund factsheet https://www.amfiindia.com/research-information/mf-data",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0247",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.google.com/search?q=sbi+branch+near+me",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0248",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.google.com/maps/search/hdfc+atm",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0249",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://github.com/numpy/numpy/issues/1",
+   "truth": "benign"
+  },
+  {
+   "category": "benign_with_brand_in_path",
+   "id": "C0250",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://stackoverflow.com/questions/1/how-to-parse-rbi-csv",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0251",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.flipkart.com/apple-iphone/p/itm1",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0252",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.amazon.in/dp/B000000000",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0253",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.swiggy.com/restaurants/abc",
+   "truth": "benign"
+  },
+  {
+   "category": "official_domain",
+   "id": "C0254",
+   "note": "namespace_or_registry",
+   "outcome": "official",
+   "provenance": "handwritten",
+   "text": "https://www.irctc.co.in/nget/train-search",
+   "truth": "official"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0255",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.makemytrip.com/flights/",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0256",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.zomato.com/bangalore/restaurants",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0257",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.netflix.com/in/",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0258",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.nptel.ac.in/courses/106",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0259",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://vtu.ac.in/en/",
+   "truth": "benign"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0260",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "https://www.iitb.ac.in/",
+   "truth": "benign"
+  },
+  {
+   "category": "official_domain",
+   "id": "C0261",
+   "note": "namespace_or_registry",
+   "outcome": "official",
+   "provenance": "handwritten",
+   "text": "https://www.isro.gov.in/",
+   "truth": "official"
+  },
+  {
+   "category": "plain_benign",
+   "id": "C0262",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
    "text": "Lunch at 1pm? https://maps.app.goo.gl/abc123",
    "truth": "benign"
   },
   {
    "category": "plain_benign",
-   "id": "C0228",
+   "id": "C0263",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2054,7 +2369,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0229",
+   "id": "C0264",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2063,7 +2378,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0230",
+   "id": "C0265",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2072,7 +2387,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0231",
+   "id": "C0266",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2081,7 +2396,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0232",
+   "id": "C0267",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2090,7 +2405,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0233",
+   "id": "C0268",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2099,7 +2414,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0234",
+   "id": "C0269",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2108,7 +2423,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0235",
+   "id": "C0270",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2117,7 +2432,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0236",
+   "id": "C0271",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2125,10 +2440,13 @@
    "truth": "official"
   }
  ],
- "n_cases": 236,
+ "n_cases": 271,
  "registry_version": "2026-11-18",
  "summary": {
   "by_category": {
+   "benign/batch2_benign": {
+    "not_recognised": 14
+   },
    "benign/benign_bank_mention": {
     "not_recognised": 9
    },
@@ -2140,6 +2458,21 @@
    },
    "hidden/shortener": {
     "cannot_check": 2
+   },
+   "impostor/batch2_brand_in_hyphen_domain": {
+    "flagged": 9
+   },
+   "impostor/batch2_deceptive_suffix": {
+    "flagged": 4
+   },
+   "impostor/batch2_homoglyph_label": {
+    "flagged": 2
+   },
+   "impostor/batch2_namespace_lookalike": {
+    "flagged": 3
+   },
+   "impostor/batch2_userinfo_trick": {
+    "flagged": 2
    },
    "impostor/brand_as_subdomain": {
     "flagged": 25
@@ -2177,7 +2510,7 @@
     "flagged": 17
    },
    "official/official_domain": {
-    "official": 41
+    "official": 42
    },
    "out_of_scope/unbranded_phishing": {
     "not_recognised": 3
@@ -2185,21 +2518,21 @@
   },
   "by_provenance_truth": {
    "handwritten/benign": {
-    "n": 43,
-    "not_recognised": 43
+    "n": 57,
+    "not_recognised": 57
    },
    "handwritten/hidden": {
     "cannot_check": 2,
     "n": 2
    },
    "handwritten/impostor": {
-    "flagged": 6,
-    "n": 7,
+    "flagged": 26,
+    "n": 27,
     "not_recognised": 1
    },
    "handwritten/official": {
-    "n": 7,
-    "official": 7
+    "n": 8,
+    "official": 8
    },
    "handwritten/out_of_scope": {
     "n": 3,
