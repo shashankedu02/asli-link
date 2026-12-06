@@ -1,0 +1,231 @@
+{
+ "created_at": "2026-12-06T12:00:00Z",
+ "cases": [
+  {
+   "text": "SBI KYC expiring click http://sbi-kyc.example.com/login?token=SECRET123#x now",
+   "index": 0,
+   "report": {
+    "report_version": 1,
+    "created_at": "2026-12-06T12:00:00Z",
+    "registry_version": "2026-11-18",
+    "address": "http://sbi-kyc.example.com",
+    "host": "sbi-kyc.example.com",
+    "registrable_domain": "example.com",
+    "verdict": "impersonation_signals",
+    "headline": "Impersonation signals: this looks like State Bank of India, but example.com is not an official domain.",
+    "entities_named_in_message": [
+     "State Bank of India"
+    ],
+    "signals": [
+     {
+      "id": "brand_token",
+      "message": "The address uses the name 'sbi' of State Bank of India, but example.com is not State Bank of India's domain."
+     },
+     {
+      "id": "lure_words",
+      "message": "The address also uses words common in phishing lures: kyc, login."
+     }
+    ],
+    "wording_notes": [
+     "KYC, PAN or Aadhaar update demand"
+    ],
+    "statement": "This report is a lead, not proof of fraud. It lists signals an automatic checker found in the address. It did not open the site and cannot tell who runs it or what it does. A person should confirm before any action is taken against a site.",
+    "where_to_report": [
+     {
+      "name": "Sanchar Saathi (Chakshu)",
+      "url": "https://sancharsaathi.gov.in",
+      "for": "a suspected fraud message received by call, SMS or WhatsApp"
+     },
+     {
+      "name": "National Cyber Crime Reporting Portal",
+      "url": "https://cybercrime.gov.in",
+      "for": "fraud that has already happened (money lost); the helpline is 1930"
+     },
+     {
+      "name": "The organisation being imitated",
+      "url": null,
+      "for": "its own fraud-reporting contact, found through its official app or website, not through the message"
+     }
+    ],
+    "not_included": [
+     "the message text",
+     "the wording quotes",
+     "the link path, query and fragment",
+     "any screenshot or page content of the site"
+    ]
+   }
+  },
+  {
+   "text": "Dear customer your HDFC account will be blocked https://hdfcbank.in.secure-login.xyz/verify",
+   "index": 0,
+   "report": {
+    "report_version": 1,
+    "created_at": "2026-12-06T12:00:00Z",
+    "registry_version": "2026-11-18",
+    "address": "https://hdfcbank.in.secure-login.xyz",
+    "host": "hdfcbank.in.secure-login.xyz",
+    "registrable_domain": "secure-login.xyz",
+    "verdict": "impersonation_signals",
+    "headline": "Impersonation signals: this looks like HDFC Bank, but secure-login.xyz is not an official domain.",
+    "entities_named_in_message": [
+     "HDFC Bank"
+    ],
+    "signals": [
+     {
+      "id": "brand_token",
+      "message": "The address uses the name 'hdfc' of HDFC Bank, but secure-login.xyz is not HDFC Bank's domain."
+     },
+     {
+      "id": "lure_words",
+      "message": "The address also uses words common in phishing lures: login, secure, verify."
+     }
+    ],
+    "wording_notes": [
+     "Threat to block or close the account"
+    ],
+    "statement": "This report is a lead, not proof of fraud. It lists signals an automatic checker found in the address. It did not open the site and cannot tell who runs it or what it does. A person should confirm before any action is taken against a site.",
+    "where_to_report": [
+     {
+      "name": "Sanchar Saathi (Chakshu)",
+      "url": "https://sancharsaathi.gov.in",
+      "for": "a suspected fraud message received by call, SMS or WhatsApp"
+     },
+     {
+      "name": "National Cyber Crime Reporting Portal",
+      "url": "https://cybercrime.gov.in",
+      "for": "fraud that has already happened (money lost); the helpline is 1930"
+     },
+     {
+      "name": "The organisation being imitated",
+      "url": null,
+      "for": "its own fraud-reporting contact, found through its official app or website, not through the message"
+     }
+    ],
+    "not_included": [
+     "the message text",
+     "the wording quotes",
+     "the link path, query and fragment",
+     "any screenshot or page content of the site"
+    ]
+   }
+  },
+  {
+   "text": "https://onlinesbl.co.in/netbanking",
+   "index": 0,
+   "report": {
+    "report_version": 1,
+    "created_at": "2026-12-06T12:00:00Z",
+    "registry_version": "2026-11-18",
+    "address": "https://onlinesbl.co.in",
+    "host": "onlinesbl.co.in",
+    "registrable_domain": "onlinesbl.co.in",
+    "verdict": "impersonation_signals",
+    "headline": "Impersonation signals: this looks like State Bank of India, but onlinesbl.co.in is not an official domain.",
+    "entities_named_in_message": [],
+    "signals": [
+     {
+      "id": "lookalike_label",
+      "message": "'onlinesbl' looks like 'onlinesbi' (State Bank of India)."
+     },
+     {
+      "id": "lure_words",
+      "message": "The address also uses words common in phishing lures: netbanking."
+     }
+    ],
+    "wording_notes": [],
+    "statement": "This report is a lead, not proof of fraud. It lists signals an automatic checker found in the address. It did not open the site and cannot tell who runs it or what it does. A person should confirm before any action is taken against a site.",
+    "where_to_report": [
+     {
+      "name": "Sanchar Saathi (Chakshu)",
+      "url": "https://sancharsaathi.gov.in",
+      "for": "a suspected fraud message received by call, SMS or WhatsApp"
+     },
+     {
+      "name": "National Cyber Crime Reporting Portal",
+      "url": "https://cybercrime.gov.in",
+      "for": "fraud that has already happened (money lost); the helpline is 1930"
+     },
+     {
+      "name": "The organisation being imitated",
+      "url": null,
+      "for": "its own fraud-reporting contact, found through its official app or website, not through the message"
+     }
+    ],
+    "not_included": [
+     "the message text",
+     "the wording quotes",
+     "the link path, query and fragment",
+     "any screenshot or page content of the site"
+    ]
+   }
+  },
+  {
+   "text": "Visit https://www.onlinesbi.sbi/ for statements",
+   "index": 0,
+   "error": "a report is offered only for links with impersonation signals"
+  },
+  {
+   "text": "Pay now http://bit.ly/abc123",
+   "index": 0,
+   "error": "a report is offered only for links with impersonation signals"
+  },
+  {
+   "text": "Hello, see https://example.org/page",
+   "index": 0,
+   "error": "a report is offered only for links with impersonation signals"
+  },
+  {
+   "text": "Your SBI card: https://account.sbi.bank.in/ and also http://sbi-rewards.top/claim",
+   "index": 0,
+   "error": "a report is offered only for links with impersonation signals"
+  },
+  {
+   "text": "Your SBI card: https://account.sbi.bank.in/ and also http://sbi-rewards.top/claim",
+   "index": 1,
+   "report": {
+    "report_version": 1,
+    "created_at": "2026-12-06T12:00:00Z",
+    "registry_version": "2026-11-18",
+    "address": "http://sbi-rewards.top",
+    "host": "sbi-rewards.top",
+    "registrable_domain": "sbi-rewards.top",
+    "verdict": "impersonation_signals",
+    "headline": "Impersonation signals: this looks like State Bank of India, but sbi-rewards.top is not an official domain.",
+    "entities_named_in_message": [
+     "State Bank of India"
+    ],
+    "signals": [
+     {
+      "id": "brand_token",
+      "message": "The address uses the name 'sbi' of State Bank of India, but sbi-rewards.top is not State Bank of India's domain."
+     }
+    ],
+    "wording_notes": [],
+    "statement": "This report is a lead, not proof of fraud. It lists signals an automatic checker found in the address. It did not open the site and cannot tell who runs it or what it does. A person should confirm before any action is taken against a site.",
+    "where_to_report": [
+     {
+      "name": "Sanchar Saathi (Chakshu)",
+      "url": "https://sancharsaathi.gov.in",
+      "for": "a suspected fraud message received by call, SMS or WhatsApp"
+     },
+     {
+      "name": "National Cyber Crime Reporting Portal",
+      "url": "https://cybercrime.gov.in",
+      "for": "fraud that has already happened (money lost); the helpline is 1930"
+     },
+     {
+      "name": "The organisation being imitated",
+      "url": null,
+      "for": "its own fraud-reporting contact, found through its official app or website, not through the message"
+     }
+    ],
+    "not_included": [
+     "the message text",
+     "the wording quotes",
+     "the link path, query and fragment",
+     "any screenshot or page content of the site"
+    ]
+   }
+  }
+ ]
+}
