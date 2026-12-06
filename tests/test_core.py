@@ -158,14 +158,26 @@ def test_userinfo_before_official_host_is_still_the_official_host(checker):
         ("https://iclcibank.com", "lookalike_label"),  # 'l' for 'i', and no brand token present
         ("https://аxisbank.com/login", "mixed_script"),
         ("https://sbi.bank.in@evil-site.com/", "userinfo_trick"),
-        ("Your HDFC card is blocked, verify: https://random-shop.in/x", "claim_mismatch"),
-        ("SBI alert: verify at http://192.168.1.10/kyc", "claim_mismatch"),
+        ("SBI alert: verify at http://192.168.1.10/kyc", "claim_mismatch"),  # lure words in the address corroborate the mismatch
+        ("Your HDFC card is blocked, verify: https://card-verify-now.in/x", "claim_mismatch"),
     ],
 )
 def test_impersonation_signals(checker, text, signal):
     result = verdict_of(checker, text)
     assert result.verdict is Verdict.IMPERSONATION
     assert signal in [s.id for s in result.signals]
+
+
+def test_claim_mismatch_alone_is_not_impersonation(checker):
+    """A message that names a bank beside an unrelated link, with nothing else suspicious in the address, is 'not recognised' (with the
+    mismatch stated), because 9 of 9 benign messages like that were flagged before this rule. The cost: a real impostor on a bland domain
+    is not flagged either. Both are in docs/EVALUATION.md."""
+    result = verdict_of(checker, "Your HDFC card is blocked, verify: https://random-shop.in/x")
+    assert result.verdict is Verdict.NOT_RECOGNISED
+    assert "claim_mismatch" in [s.id for s in result.signals]
+    assert "does not mean it is safe" in result.headline
+    benign = verdict_of(checker, "SBI mutual fund factsheet https://www.amfiindia.com/research-information/mf-data")
+    assert benign.verdict is Verdict.NOT_RECOGNISED
 
 
 def test_impersonation_names_the_target(checker):

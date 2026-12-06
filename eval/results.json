@@ -1588,7 +1588,7 @@
    "category": "benign_bank_mention",
    "id": "C0177",
    "note": "",
-   "outcome": "flagged",
+   "outcome": "not_recognised",
    "provenance": "handwritten",
    "text": "Read about HDFC history at https://en.wikipedia.org/wiki/HDFC_Bank",
    "truth": "benign"
@@ -1648,8 +1648,26 @@
    "truth": "impostor"
   },
   {
-   "category": "punycode_lookalike",
+   "category": "claim_mismatch_bland_domain",
    "id": "C0184",
+   "note": "",
+   "outcome": "not_recognised",
+   "provenance": "handwritten",
+   "text": "Your HDFC card is blocked, verify: https://random-shop.in/x",
+   "truth": "impostor"
+  },
+  {
+   "category": "claim_mismatch_bland_domain",
+   "id": "C0185",
+   "note": "",
+   "outcome": "flagged",
+   "provenance": "handwritten",
+   "text": "SBI alert: your account is suspended. Open https://secure.example.in/a",
+   "truth": "impostor"
+  },
+  {
+   "category": "punycode_lookalike",
+   "id": "C0186",
    "note": "",
    "outcome": "flagged",
    "provenance": "handwritten",
@@ -1658,7 +1676,7 @@
   },
   {
    "category": "unbranded_phishing",
-   "id": "C0185",
+   "id": "C0187",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1667,7 +1685,7 @@
   },
   {
    "category": "unbranded_phishing",
-   "id": "C0186",
+   "id": "C0188",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1676,7 +1694,7 @@
   },
   {
    "category": "unbranded_phishing",
-   "id": "C0187",
+   "id": "C0189",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1685,7 +1703,7 @@
   },
   {
    "category": "shortener",
-   "id": "C0188",
+   "id": "C0190",
    "note": "",
    "outcome": "cannot_check",
    "provenance": "handwritten",
@@ -1694,7 +1712,7 @@
   },
   {
    "category": "shortener",
-   "id": "C0189",
+   "id": "C0191",
    "note": "",
    "outcome": "cannot_check",
    "provenance": "handwritten",
@@ -1703,7 +1721,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0190",
+   "id": "C0192",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1712,7 +1730,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0191",
+   "id": "C0193",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1721,7 +1739,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0192",
+   "id": "C0194",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1730,7 +1748,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0193",
+   "id": "C0195",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1739,7 +1757,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0194",
+   "id": "C0196",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1748,7 +1766,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0195",
+   "id": "C0197",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1757,7 +1775,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0196",
+   "id": "C0198",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1766,7 +1784,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0197",
+   "id": "C0199",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1775,7 +1793,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0198",
+   "id": "C0200",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1784,7 +1802,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0199",
+   "id": "C0201",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1793,34 +1811,34 @@
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0200",
+   "id": "C0202",
    "note": "",
-   "outcome": "flagged",
+   "outcome": "not_recognised",
    "provenance": "handwritten",
    "text": "My bank is SBI and I like their app, see https://play.google.com/store/apps/details?id=com.sbi.lotusintouch",
    "truth": "benign"
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0201",
+   "id": "C0203",
    "note": "",
-   "outcome": "flagged",
+   "outcome": "not_recognised",
    "provenance": "handwritten",
    "text": "I read about the HDFC merger here https://www.bbc.com/news/business-61000000",
    "truth": "benign"
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0202",
+   "id": "C0204",
    "note": "",
-   "outcome": "flagged",
+   "outcome": "not_recognised",
    "provenance": "handwritten",
    "text": "Our company account is with ICICI. Invoice is at https://docs.google.com/document/d/abc123/edit",
    "truth": "benign"
   },
   {
    "category": "plain_benign",
-   "id": "C0203",
+   "id": "C0205",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1829,7 +1847,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0204",
+   "id": "C0206",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1838,52 +1856,52 @@
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0205",
+   "id": "C0207",
    "note": "",
-   "outcome": "flagged",
+   "outcome": "not_recognised",
    "provenance": "handwritten",
    "text": "Thread about NPCI and UPI limits https://twitter.com/user/status/123456789",
    "truth": "benign"
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0206",
+   "id": "C0208",
    "note": "",
-   "outcome": "flagged",
+   "outcome": "not_recognised",
    "provenance": "handwritten",
    "text": "Meeting notes on the PNB audit https://notion.so/team/audit-notes-1234",
    "truth": "benign"
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0207",
+   "id": "C0209",
    "note": "",
-   "outcome": "flagged",
+   "outcome": "not_recognised",
    "provenance": "handwritten",
    "text": "Slides for the Kotak case study https://www.slideshare.net/user/kotak-case-study",
    "truth": "benign"
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0208",
+   "id": "C0210",
    "note": "",
-   "outcome": "flagged",
+   "outcome": "not_recognised",
    "provenance": "handwritten",
    "text": "Check the RBI circular summary on https://www.linkedin.com/pulse/rbi-circular-summary",
    "truth": "benign"
   },
   {
    "category": "benign_bank_mention",
-   "id": "C0209",
+   "id": "C0211",
    "note": "",
-   "outcome": "flagged",
+   "outcome": "not_recognised",
    "provenance": "handwritten",
    "text": "SBI mutual fund factsheet https://www.amfiindia.com/research-information/mf-data",
    "truth": "benign"
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0210",
+   "id": "C0212",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1892,7 +1910,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0211",
+   "id": "C0213",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1901,7 +1919,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0212",
+   "id": "C0214",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1910,7 +1928,7 @@
   },
   {
    "category": "benign_with_brand_in_path",
-   "id": "C0213",
+   "id": "C0215",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1919,7 +1937,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0214",
+   "id": "C0216",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1928,7 +1946,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0215",
+   "id": "C0217",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1937,7 +1955,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0216",
+   "id": "C0218",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1946,7 +1964,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0217",
+   "id": "C0219",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -1955,7 +1973,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0218",
+   "id": "C0220",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1964,7 +1982,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0219",
+   "id": "C0221",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1973,7 +1991,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0220",
+   "id": "C0222",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1982,7 +2000,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0221",
+   "id": "C0223",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -1991,7 +2009,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0222",
+   "id": "C0224",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2000,7 +2018,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0223",
+   "id": "C0225",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2009,7 +2027,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0224",
+   "id": "C0226",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2018,7 +2036,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0225",
+   "id": "C0227",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2027,7 +2045,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0226",
+   "id": "C0228",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2036,7 +2054,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0227",
+   "id": "C0229",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2045,7 +2063,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0228",
+   "id": "C0230",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2054,7 +2072,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0229",
+   "id": "C0231",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2063,7 +2081,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0230",
+   "id": "C0232",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2072,7 +2090,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0231",
+   "id": "C0233",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2081,7 +2099,7 @@
   },
   {
    "category": "plain_benign",
-   "id": "C0232",
+   "id": "C0234",
    "note": "",
    "outcome": "not_recognised",
    "provenance": "handwritten",
@@ -2090,7 +2108,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0233",
+   "id": "C0235",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2099,7 +2117,7 @@
   },
   {
    "category": "official_domain",
-   "id": "C0234",
+   "id": "C0236",
    "note": "namespace_or_registry",
    "outcome": "official",
    "provenance": "handwritten",
@@ -2107,12 +2125,12 @@
    "truth": "official"
   }
  ],
- "n_cases": 234,
+ "n_cases": 236,
  "registry_version": "2026-11-18",
  "summary": {
   "by_category": {
    "benign/benign_bank_mention": {
-    "flagged": 9
+    "not_recognised": 9
    },
    "benign/benign_with_brand_in_path": {
     "not_recognised": 12
@@ -2134,6 +2152,10 @@
    },
    "impostor/claim_mismatch": {
     "flagged": 2
+   },
+   "impostor/claim_mismatch_bland_domain": {
+    "flagged": 1,
+    "not_recognised": 1
    },
    "impostor/deceptive_suffix": {
     "flagged": 18
@@ -2163,17 +2185,17 @@
   },
   "by_provenance_truth": {
    "handwritten/benign": {
-    "flagged": 9,
     "n": 43,
-    "not_recognised": 34
+    "not_recognised": 43
    },
    "handwritten/hidden": {
     "cannot_check": 2,
     "n": 2
    },
    "handwritten/impostor": {
-    "flagged": 5,
-    "n": 5
+    "flagged": 6,
+    "n": 7,
+    "not_recognised": 1
    },
    "handwritten/official": {
     "n": 7,
@@ -2251,76 +2273,12 @@
     "truth": "impostor"
    },
    {
-    "category": "benign_bank_mention",
-    "id": "C0177",
-    "outcome": "flagged",
+    "category": "claim_mismatch_bland_domain",
+    "id": "C0184",
+    "outcome": "not_recognised",
     "provenance": "handwritten",
-    "text": "Read about HDFC history at https://en.wikipedia.org/wiki/HDFC_Bank",
-    "truth": "benign"
-   },
-   {
-    "category": "benign_bank_mention",
-    "id": "C0200",
-    "outcome": "flagged",
-    "provenance": "handwritten",
-    "text": "My bank is SBI and I like their app, see https://play.google.com/store/apps/details?id=com.sbi.lotusintouch",
-    "truth": "benign"
-   },
-   {
-    "category": "benign_bank_mention",
-    "id": "C0201",
-    "outcome": "flagged",
-    "provenance": "handwritten",
-    "text": "I read about the HDFC merger here https://www.bbc.com/news/business-61000000",
-    "truth": "benign"
-   },
-   {
-    "category": "benign_bank_mention",
-    "id": "C0202",
-    "outcome": "flagged",
-    "provenance": "handwritten",
-    "text": "Our company account is with ICICI. Invoice is at https://docs.google.com/document/d/abc123/edit",
-    "truth": "benign"
-   },
-   {
-    "category": "benign_bank_mention",
-    "id": "C0205",
-    "outcome": "flagged",
-    "provenance": "handwritten",
-    "text": "Thread about NPCI and UPI limits https://twitter.com/user/status/123456789",
-    "truth": "benign"
-   },
-   {
-    "category": "benign_bank_mention",
-    "id": "C0206",
-    "outcome": "flagged",
-    "provenance": "handwritten",
-    "text": "Meeting notes on the PNB audit https://notion.so/team/audit-notes-1234",
-    "truth": "benign"
-   },
-   {
-    "category": "benign_bank_mention",
-    "id": "C0207",
-    "outcome": "flagged",
-    "provenance": "handwritten",
-    "text": "Slides for the Kotak case study https://www.slideshare.net/user/kotak-case-study",
-    "truth": "benign"
-   },
-   {
-    "category": "benign_bank_mention",
-    "id": "C0208",
-    "outcome": "flagged",
-    "provenance": "handwritten",
-    "text": "Check the RBI circular summary on https://www.linkedin.com/pulse/rbi-circular-summary",
-    "truth": "benign"
-   },
-   {
-    "category": "benign_bank_mention",
-    "id": "C0209",
-    "outcome": "flagged",
-    "provenance": "handwritten",
-    "text": "SBI mutual fund factsheet https://www.amfiindia.com/research-information/mf-data",
-    "truth": "benign"
+    "text": "Your HDFC card is blocked, verify: https://random-shop.in/x",
+    "truth": "impostor"
    }
   ],
   "impostor_judged_official": 0

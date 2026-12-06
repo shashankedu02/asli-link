@@ -131,8 +131,10 @@ def report(data: dict, s: dict) -> str:
         "- Intervals are Wilson 95% intervals and are wide at these sizes.",
         "- The false-alarm sets (benign links and messages) are **handwritten for this evaluation**, not collected from real messages, "
         "and are small. They are a first measurement, not a rate to quote.",
-        "- **Known false-alarm class:** a message that names a bank and links somewhere unrelated is flagged as a claim mismatch, "
-        "because impersonation messages look exactly like that. The row below measures it; it is a design trade-off, not a bug being hidden.",
+        "- **Trade-off, measured both ways:** a message that names a bank beside an unrelated link used to be flagged as impersonation "
+        "(9 of 9 handwritten benign messages of that kind were flagged). It is now `not_recognised`, with the mismatch stated, unless the "
+        "address itself corroborates it (another impersonation signal, or lure words such as `verify`, `kyc`, `secure` in the address). "
+        "The cost is shown in the misses table: an impostor on a bland, unbranded address is no longer flagged.",
         "- The checker never calls a link safe. `not_recognised` means no claim could be established.",
         "",
         "## Results",

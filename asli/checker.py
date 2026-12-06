@@ -219,7 +219,13 @@ class Checker:
 
         self._impersonation_signals(result, link, parts)
         self._apply_claims(result, link, parts, claims)
-        if any(s.id in IMPERSONATION_SIGNALS for s in result.signals):
+        # A message that merely names a bank beside an unrelated link is not enough on its own (measured: 9 of 9 benign messages of that
+        # kind were flagged, see docs/EVALUATION.md). A claim mismatch counts as impersonation only when something about the link itself
+        # corroborates it: another impersonation signal, or lure words in the address. This never looks at the message wording.
+        lures = self._lure_words(link)
+        strong = any(s.id in IMPERSONATION_SIGNALS and s.id != "claim_mismatch" for s in result.signals)
+        mismatch = any(s.id == "claim_mismatch" for s in result.signals)
+        if strong or (mismatch and lures):
             result.verdict = Verdict.IMPERSONATION
             targets = sorted({s.evidence["entity"] for s in result.signals if "entity" in s.evidence})
             who = f" {', '.join(targets)}" if targets else " an official bank or government site"
@@ -227,7 +233,6 @@ class Checker:
                 f"Impersonation signals: this looks like{who}, but {parts.registrable or link.host} "
                 "is not an official domain."
             )
-            lures = self._lure_words(link)
             if lures:
                 result.signals.append(
                     Signal(
@@ -236,6 +241,13 @@ class Checker:
                         {"words": lures},
                     )
                 )
+        elif mismatch:
+            targets = sorted({s.evidence["entity"] for s in result.signals if s.id == "claim_mismatch"})
+            result.headline = (
+                f"Not recognised: the message mentions {', '.join(targets)}, but {parts.registrable or link.host} "
+                "is not that official domain. Nothing else about the link looks like impersonation. "
+                "This does not mean it is safe: if you did not expect this link, do not open it."
+            )
         else:
             result.headline = (
                 f"Not recognised: {parts.registrable or link.host} is not a bank or government domain "

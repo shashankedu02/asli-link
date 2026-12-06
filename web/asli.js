@@ -696,12 +696,15 @@ export class Checker {
 
     this.#impersonationSignals(result, link, parts);
     this.#applyClaims(result, link, parts, claims);
-    if (result.signals.some((s) => IMPERSONATION_SIGNALS.has(s.id))) {
+    // See the Python checker: a claim mismatch alone is not enough; the link itself must corroborate it. Message wording is never used.
+    const lures = this.#lureWords(link);
+    const strong = result.signals.some((s) => IMPERSONATION_SIGNALS.has(s.id) && s.id !== "claim_mismatch");
+    const mismatch = result.signals.some((s) => s.id === "claim_mismatch");
+    if (strong || (mismatch && lures.length)) {
       result.verdict = Verdict.IMPERSONATION;
       const targets = [...new Set(result.signals.filter((s) => "entity" in s.evidence).map((s) => s.evidence.entity))].sort();
       const who = targets.length ? ` ${targets.join(", ")}` : " an official bank or government site";
       result.headline = `Impersonation signals: this looks like${who}, but ${parts.registrable || link.host} is not an official domain.`;
-      const lures = this.#lureWords(link);
       if (lures.length) {
         result.signals.push({
           id: "lure_words",
@@ -709,6 +712,9 @@ export class Checker {
           evidence: { words: lures },
         });
       }
+    } else if (mismatch) {
+      const targets = [...new Set(result.signals.filter((s) => s.id === "claim_mismatch").map((s) => s.evidence.entity))].sort();
+      result.headline = `Not recognised: the message mentions ${targets.join(", ")}, but ${parts.registrable || link.host} is not that official domain. Nothing else about the link looks like impersonation. This does not mean it is safe: if you did not expect this link, do not open it.`;
     } else {
       result.headline = `Not recognised: ${parts.registrable || link.host} is not a bank or government domain that Asli Link knows. This does not mean it is safe.`;
     }
