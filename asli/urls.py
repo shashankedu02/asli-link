@@ -101,7 +101,10 @@ def parse_link(raw: str) -> Link:
     if not token:
         raise LinkError("empty link")
     has_scheme = "://" in token
-    parts = urlsplit(token if has_scheme else f"//{token}")
+    try:
+        parts = urlsplit(token if has_scheme else f"//{token}")
+    except ValueError as exc:  # e.g. unbalanced brackets: "Invalid IPv6 URL"
+        raise LinkError("malformed link") from exc
     scheme = parts.scheme.lower() if has_scheme else ""
     if has_scheme and scheme not in {"http", "https"}:
         raise LinkError(f"unsupported scheme: {scheme}")
