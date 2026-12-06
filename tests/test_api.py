@@ -103,9 +103,7 @@ def test_static_files_cannot_escape_their_folder(path):
     response = client.get(path)
     assert response.status_code in (400, 404, 422)
     assert (
-        b"FastAPI" not in response.content
-        and b"fastapi" not in response.content
-        and b"[core]" not in response.content
+        b"FastAPI" not in response.content and b"fastapi" not in response.content and b"[core]" not in response.content
     )
 
 
