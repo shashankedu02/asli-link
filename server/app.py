@@ -1,7 +1,8 @@
-"""HTTP API and static web interface for Asli Link.
+"""HTTP API and web interface for Asli Link.
 
-Privacy: pasted text is checked in memory and is never stored or logged. The server makes no
-outbound requests; links are parsed, never opened.
+The web page checks messages in the browser (web/asli.js), so pasted text is not sent here. The
+/api/check endpoint remains for other programs: it checks in memory and never stores or logs the
+text. The server makes no outbound requests; links are parsed, never opened.
 """
 
 from __future__ import annotations
@@ -19,7 +20,9 @@ from asli.checker import Checker
 from asli.registry import RegistryError, default_registry
 from asli.urls import MAX_TEXT_CHARS, LinkError
 
-STATIC_DIR = Path(__file__).resolve().parent / "static"
+ROOT = Path(__file__).resolve().parent.parent
+WEB_DIR = ROOT / "web"  # the interface; it runs the checker in the browser
+DATA_DIRS = {"registry": ROOT / "data" / "registry", "psl": ROOT / "data" / "psl"}
 logger = logging.getLogger("asli_link")
 
 try:
@@ -109,7 +112,10 @@ async def not_found(request: Request, exc) -> JSONResponse:
 
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
-    return FileResponse(STATIC_DIR / "index.html")
+    return FileResponse(WEB_DIR / "index.html")
 
 
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+# The in-browser checker loads the same registry and Public Suffix List data the Python checker uses.
+for _name, _path in DATA_DIRS.items():
+    app.mount(f"/static/data/{_name}", StaticFiles(directory=_path), name=f"data-{_name}")
+app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")

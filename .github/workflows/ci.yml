@@ -30,6 +30,8 @@ jobs:
           ruff format --check .
       - name: Test (core + API)
         run: pytest -v
+      - name: Shared test vectors are current
+        run: python scripts/make_vectors.py --check
       - name: Server starts and answers
         run: |
           uvicorn server.app:app --port 8000 &
@@ -37,3 +39,28 @@ jobs:
           curl -sf -X POST http://127.0.0.1:8000/api/check -H 'Content-Type: application/json' \
             -d '{"text":"Update KYC: https://sbi-kyc-update.top/login"}' | grep -q impersonation_signals
           curl -sf http://127.0.0.1:8000/ | grep -q "Asli Link"
+
+  web:
+    name: In-browser checker (Node, headless Chrome)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: JavaScript checker reproduces every Python vector
+        run: node --test tests/js/*.test.mjs
+      - name: Unicode tables are current
+        run: |
+          python scripts/gen_unicode_tables.py
+          git diff --exit-code web/unicode_tables.js
+      - name: Build the static site
+        run: python scripts/build_site.py
+      - name: Browser tests (no request when checking, works offline)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+          node --test tests/browser/*.test.mjs

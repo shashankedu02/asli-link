@@ -1,6 +1,8 @@
-"use strict";
-
+// The checker runs here, in the browser (asli.js). Pasted text is never sent anywhere: the only requests this page
+// makes are for the page's own files and the registry / Public Suffix List data, once, when it loads.
 // All user-controlled text is inserted with textContent, never innerHTML.
+
+import { createChecker, LinkError } from "./asli.js";
 
 const form = document.getElementById("check");
 const textarea = document.getElementById("text");
@@ -126,24 +128,46 @@ function renderResult(data) {
   summary.focus({ preventScroll: false });
 }
 
-async function check(text) {
+let checker = null;
+
+async function loadData(name) {
+  const response = await fetch(new URL(`./data/${name}`, import.meta.url));
+  if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+  return name.endsWith(".json") ? response.json() : response.text();
+}
+
+async function startEngine() {
+  const status = document.getElementById("engine-status");
+  submit.disabled = true;
+  try {
+    const [registryJson, observedJson, pslText] = await Promise.all([
+      loadData("registry/entities.json"),
+      loadData("registry/observed_bank_in.json"),
+      loadData("psl/public_suffix_list.dat"),
+    ]);
+    checker = createChecker({ registryJson, observedJson, pslText });
+    document.getElementById("registry-version").textContent = checker.registry.version;
+    status.textContent = "Checks run on this device.";
+    document.documentElement.dataset.engine = "ready";
+  } catch (error) {
+    status.textContent = "The checker could not load.";
+    renderMessage("is-muted", "The checker could not load.", "Reload the page. If it keeps failing, your browser may be too old.");
+  } finally {
+    submit.disabled = false;
+  }
+}
+
+function check(text) {
+  if (!checker) {
+    renderMessage("is-muted", "The checker is still loading.", "Try again in a moment.");
+    return;
+  }
   setBusy(true);
   try {
-    const response = await fetch("/api/check", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text }),
-    });
-    if (response.status === 422) {
-      const body = await response.json().catch(() => ({}));
-      const detail = typeof body.detail === "string" ? body.detail : "The text could not be read.";
-      renderMessage("is-muted", "Could not check that.", detail);
-      return;
-    }
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    renderResult(await response.json());
+    renderResult(checker.checkMessage(text));
   } catch (error) {
-    renderMessage("is-muted", "The check could not be completed.", "Please try again in a moment.");
+    if (error instanceof LinkError) renderMessage("is-muted", "Could not check that.", error.message);
+    else renderMessage("is-muted", "The check could not be completed.", "Please try again in a moment.");
   } finally {
     setBusy(false);
   }
@@ -167,9 +191,4 @@ for (const chip of document.querySelectorAll("[data-sample]")) {
   });
 }
 
-fetch("/api/health")
-  .then((r) => (r.ok ? r.json() : null))
-  .then((data) => {
-    if (data) document.getElementById("registry-version").textContent = data.registry_version;
-  })
-  .catch(() => {});
+startEngine();
