@@ -432,6 +432,16 @@
       "claims": [
         "reserve bank of india",
         "rbi"
+      ],
+      "sources": [
+        {
+          "kind": "own-site",
+          "url": "https://www.rbi.org.in/",
+          "confirmed_on": "2026-12-06",
+          "domains": [
+            "rbi.org.in"
+          ]
+        }
       ]
     },
     {
