@@ -17,7 +17,7 @@ code.
 
 ## Keeping two implementations honest
 
-`tests/vectors.json` holds 826 inputs and the output the **Python** checker gives for each. They come from the 189
+`tests/vectors.json` holds 871 inputs and the output the **Python** checker gives for each. They come from the 234
 evaluation cases, hand-written edge cases (IDN, punycode, ports, IP literals, userinfo tricks, soft hyphens,
 zero-width spaces), 300 seeded mutations of registry domains and 250 seeded hostile random inputs. Both implementations must reproduce all of it:
 
@@ -70,5 +70,5 @@ work on Chrome for Android and not on iOS Safari. Until someone tries it on a de
 ## Limits
 
 - Browsers older than ES2022 (no `#private` methods or `matchAll` with Unicode properties) cannot run it; the page says so instead of falling back to a server.
-- The JavaScript and Python versions agree on the 826 shared. That is evidence, not proof, that they agree on every input.
+- The JavaScript and Python versions agree on the 871 shared. That is evidence, not proof, that they agree on every input.
 - Host-name processing for non-ASCII labels uses each browser's own implementation, so a very new or very old browser could differ on rare characters.

@@ -69,7 +69,7 @@ Beside the verdict, a separate box lists **wording signals** in the message text
 
 The web page checks messages **in your browser** (`web/asli.js`). Nothing you paste is uploaded, no link is opened, and the
 page works with the network switched off once it has loaded. Headless-browser tests record every request and fail if a
-check makes one. The JavaScript checker is held to the Python one by a shared file of 826 test cases that both must
+check makes one. The JavaScript checker is held to the Python one by a shared file of 871 test cases that both must
 reproduce. It is also an installable offline app that can receive a shared message (tested in headless Chrome; not yet verified on a real phone). Measured sizes and what is not measured: [docs/ON_DEVICE.md](docs/ON_DEVICE.md).
 
 ## Run it
@@ -112,7 +112,7 @@ The suite covers:
 - registry fail-closed loading (a malformed registry stops the app instead of answering);
 - the API contract, security headers, and that pasted text is never logged;
 - the evaluation harness: its cases and recorded results must match a fresh run;
-- the in-browser checker: 826 shared vectors, a no-network-while-checking test, and an offline test.
+- the in-browser checker: 871 shared vectors, a no-network-while-checking test, and an offline test.
 
 CI runs lint, the suite on Python 3.11 and 3.13, a live start-up check of the server, the JavaScript conformance tests and the browser tests.
 
@@ -132,8 +132,9 @@ CI runs lint, the suite on Python 3.11 and 3.13, a live start-up check of the se
 
 ## Evaluation
 
-`python scripts/evaluate.py` runs the checker over 189 labelled cases (`eval/cases.csv`) and writes
+`python scripts/evaluate.py` runs the checker over 234 labelled cases (`eval/cases.csv`) and writes
 [`docs/EVALUATION.md`](docs/EVALUATION.md). The report lists every case that did not match its label.
+**Known weakness, measured:** on 9 handwritten benign messages that name a bank beside an unrelated link (for example "SBI mutual fund factsheet https://…"), all 9 were flagged as impersonation signals (claim mismatch), because real impersonation messages look the same. The 34 benign links without a bank named were not flagged. Both sets are small and handwritten for this evaluation.
 
 Read it with these limits in mind: the set is small, most impostor cases are **synthetic** (generated from the registry
 by rules that mirror the checker's own signals, so they flatter it), and it holds **no real phishing from the wild**.
@@ -160,7 +161,7 @@ limit deliberately ignores, and a link in a message that names a bank is flagged
 
 - [ ] Live impostor monitor: watch Certificate Transparency logs for newly certified domains that imitate Indian banks
       and government services, with an analyst view and export.
-- [x] Evaluation harness: 189 labelled cases, reproducible, misses published (`docs/EVALUATION.md`).
+- [x] Evaluation harness: 234 labelled cases, reproducible, misses published (`docs/EVALUATION.md`).
 - [ ] Real-world evaluation: precision on a labelled sample of monitor output; recall on known Indian-brand phishing
       URLs from public feeds. Raw labels committed.
 - [ ] Expand the curated registry (all scheduled banks, more departments), each entry with a source.

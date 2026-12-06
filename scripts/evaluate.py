@@ -108,7 +108,10 @@ def report(data: dict, s: dict) -> str:
     syn = pick("synthetic_impostor", "impostor")
     hand_imp = pick("handwritten", "impostor")
     off = pick("registry_official", "official")
-    benign = pick("handwritten", "benign")
+    benign_all = pick("handwritten", "benign")
+    mention = [c for c in benign_all if c["category"] == "benign_bank_mention"]
+    benign = [c for c in benign_all if c["category"] != "benign_bank_mention"]
+    hand_official = pick("handwritten", "official")
     hidden = pick("handwritten", "hidden")
     oos = pick("handwritten", "out_of_scope")
     n = lambda subset, o: sum(1 for c in subset if c["outcome"] == o)  # noqa: E731
@@ -126,6 +129,10 @@ def report(data: dict, s: dict) -> str:
         "not how the checker would do on phishing seen in the wild.",
         "- There is **no sample of real phishing links** here. A real-world detection rate has not been measured.",
         "- Intervals are Wilson 95% intervals and are wide at these sizes.",
+        "- The false-alarm sets (benign links and messages) are **handwritten for this evaluation**, not collected from real messages, "
+        "and are small. They are a first measurement, not a rate to quote.",
+        "- **Known false-alarm class:** a message that names a bank and links somewhere unrelated is flagged as a claim mismatch, "
+        "because impersonation messages look exactly like that. The row below measures it; it is a design trade-off, not a bug being hidden.",
         "- The checker never calls a link safe. `not_recognised` means no claim could be established.",
         "",
         "## Results",
@@ -135,7 +142,9 @@ def report(data: dict, s: dict) -> str:
         f"| Official domains from the registry (consistency) | judged `official` | {pct(n(off, 'official'), len(off))} |",
         f"| Synthetic impostors (optimistic) | `flagged` | {pct(n(syn, 'flagged'), len(syn))} |",
         f"| Handwritten impostors | `flagged` | {pct(n(hand_imp, 'flagged'), len(hand_imp))} |",
-        f"| Benign links, some containing brand words | wrongly `flagged` | {pct(n(benign, 'flagged'), len(benign))} |",
+        f"| Benign links, no bank named in the message text | wrongly `flagged` | {pct(n(benign, 'flagged'), len(benign))} |",
+        f"| Benign messages that NAME a bank beside an unrelated link | wrongly `flagged` | {pct(n(mention, 'flagged'), len(mention))} |",
+        f"| Handwritten official-namespace or registry links | judged `official` | {pct(n(hand_official, 'official'), len(hand_official))} |",
         f"| Shorteners | `cannot_check` | {pct(n(hidden, 'cannot_check'), len(hidden))} |",
         f"| Unbranded phishing (out of scope by design) | `flagged` | {pct(n(oos, 'flagged'), len(oos))}; `not_recognised` {n(oos, 'not_recognised')} |",
         "",

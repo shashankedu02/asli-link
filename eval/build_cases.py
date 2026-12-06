@@ -16,11 +16,64 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "cases.csv"
 FIELDS = ["id", "text", "truth", "category", "provenance", "note"]
+
+
+# Handwritten false-alarm set: ordinary links and messages that mention banks, taxes or payments but are not impersonation. Written for
+# this evaluation (not collected from real messages), to measure how often the checker raises a flag it should not.
+OFFICIAL_BY_REGISTRY = {"www.irctc.co.in"}
+BENIGN_HAND = [
+    "https://en.wikipedia.org/wiki/Reserve_Bank_of_India",
+    "https://en.wikipedia.org/wiki/Axis_Bank",
+    "https://en.wikipedia.org/wiki/Kotak_Mahindra_Bank",
+    "https://en.wikipedia.org/wiki/Punjab_National_Bank",
+    "https://www.thehindu.com/business/Economy/rbi-keeps-repo-rate-unchanged/article1.ece",
+    "https://economictimes.indiatimes.com/industry/banking/finance/banking/sbi-q2-results/articleshow/1.cms",
+    "https://www.livemint.com/money/personal-finance/how-to-file-itr-11.html",
+    "https://www.moneycontrol.com/news/business/hdfc-bank-shares-rise-1.html",
+    "https://www.ndtv.com/business/rbi-new-rules-for-digital-lending",
+    "https://timesofindia.indiatimes.com/business/india-business/sbi-hikes-fd-rates/articleshow/2.cms",
+    "My bank is SBI and I like their app, see https://play.google.com/store/apps/details?id=com.sbi.lotusintouch",
+    "I read about the HDFC merger here https://www.bbc.com/news/business-61000000",
+    "Our company account is with ICICI. Invoice is at https://docs.google.com/document/d/abc123/edit",
+    "Tax filing guide for beginners https://www.youtube.com/watch?v=abc123",
+    "Tutorial: how UPI works https://www.youtube.com/watch?v=def456",
+    "Thread about NPCI and UPI limits https://twitter.com/user/status/123456789",
+    "Meeting notes on the PNB audit https://notion.so/team/audit-notes-1234",
+    "Slides for the Kotak case study https://www.slideshare.net/user/kotak-case-study",
+    "Check the RBI circular summary on https://www.linkedin.com/pulse/rbi-circular-summary",
+    "SBI mutual fund factsheet https://www.amfiindia.com/research-information/mf-data",
+    "https://www.google.com/search?q=sbi+branch+near+me",
+    "https://www.google.com/maps/search/hdfc+atm",
+    "https://github.com/numpy/numpy/issues/1",
+    "https://stackoverflow.com/questions/1/how-to-parse-rbi-csv",
+    "https://www.flipkart.com/apple-iphone/p/itm1",
+    "https://www.amazon.in/dp/B000000000",
+    "https://www.swiggy.com/restaurants/abc",
+    "https://www.irctc.co.in/nget/train-search",
+    "https://www.makemytrip.com/flights/",
+    "https://www.zomato.com/bangalore/restaurants",
+    "https://www.netflix.com/in/",
+    "https://www.nptel.ac.in/courses/106",
+    "https://vtu.ac.in/en/",
+    "https://www.iitb.ac.in/",
+    "https://www.isro.gov.in/",
+    "Lunch at 1pm? https://maps.app.goo.gl/abc123",
+    "Call me later. Photos: https://photos.app.goo.gl/xyz789",
+    "Rent receipt template: https://www.templateroller.com/rent-receipt",
+    "Please review the PR https://github.com/org/repo/pull/12",
+    "Interview prep for banking exams https://www.testbook.com/ibps-po",
+    "https://ncert.nic.in/textbook.php",
+    "https://www.india.gov.in/",
+    "https://www.mygov.in/",
+    "https://uidai.gov.in/",
+    "https://www.epfindia.gov.in/",
+]
 
 
 def typo(label: str) -> str:
@@ -79,7 +132,7 @@ def build() -> list[dict]:
     hand = [
         ("https://www.python.org/downloads/", "benign", "plain_benign"),
         ("https://en.wikipedia.org/wiki/State_Bank_of_India", "benign", "benign_with_brand_in_path"),
-        ("Read about HDFC history at https://en.wikipedia.org/wiki/HDFC_Bank", "benign", "benign_with_brand_in_path"),
+        ("Read about HDFC history at https://en.wikipedia.org/wiki/HDFC_Bank", "benign", "benign_bank_mention"),
         ("https://github.com/shashankedu02/asli-link", "benign", "plain_benign"),
         ("https://www.rbi.org.in/", "official", "official_domain"),
         ("http://sbi.com.verify-account.in/x", "impostor", "brand_then_tld_trick"),
@@ -99,6 +152,19 @@ def build() -> list[dict]:
     ]
     for text, truth, cat in hand:
         add(text, truth, cat, "handwritten")
+    brands = ("sbi", "hdfc", "rbi", "kotak", "axis", "pnb", "punjab", "icici", "npci")
+    for text in BENIGN_HAND:
+        outside_url = re.sub(r"https?://\S+", "", text).lower()
+        host = re.sub(r"^https?://", "", re.search(r"https?://\S+", text).group(0)).split("/")[0]
+        if host.endswith((".gov.in", ".nic.in")) or host in OFFICIAL_BY_REGISTRY:
+            # Inside an official namespace or the registry: "official" is the correct and intended answer (who owns the domain).
+            add(text, "official", "official_domain", "handwritten", "namespace_or_registry")
+        elif any(re.search(rf"\b{b}\b", outside_url) for b in brands):
+            add(text, "benign", "benign_bank_mention", "handwritten")
+        elif any(b in text.lower() for b in brands):
+            add(text, "benign", "benign_with_brand_in_path", "handwritten")
+        else:
+            add(text, "benign", "plain_benign", "handwritten")
     return rows
 
 
