@@ -1,0 +1,44 @@
+name: Propose a registry entry
+description: Suggest an official domain for Asli Link to recognise
+title: "Registry: <organisation>"
+labels: ["registry"]
+body:
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation
+      description: Full name as it appears on the official site
+    validations:
+      required: true
+  - type: input
+    id: domain
+    attributes:
+      label: Domain (registrable form, lower case, no www)
+      placeholder: example-bank.com
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL (https) where the organisation names this domain
+    validations:
+      required: true
+  - type: input
+    id: confirmed
+    attributes:
+      label: Date you opened and checked the source (YYYY-MM-DD)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else a reviewer should know
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I opened the source myself; I did not copy it from memory
+          required: true
+        - label: This is not a look-alike or a reseller page
+          required: true

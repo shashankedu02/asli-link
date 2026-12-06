@@ -30,6 +30,8 @@ jobs:
           ruff format --check .
       - name: Test (core + API)
         run: pytest -v
+      - name: Registry entries are valid, sourced and unambiguous
+        run: python scripts/validate_registry.py
       - name: Shared test vectors are current
         run: python scripts/make_vectors.py --check
       - name: Server starts and answers
